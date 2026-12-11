@@ -1,0 +1,5 @@
+# La página de invitaciones ahora vive en su propio dominio (Worker lamagiadeodette).
+# Solo la portada se redirige: los ejemplos y las imágenes siguen sirviéndose aquí.
+/erase-una-fiesta https://lamagiadeodette.com/ 301
+/erase-una-fiesta/ https://lamagiadeodette.com/ 301
+/erase-una-fiesta/index.html https://lamagiadeodette.com/ 301

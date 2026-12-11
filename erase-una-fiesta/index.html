@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#130f1c">
-<title>Érase una fiesta · Invitaciones digitales animadas</title>
-<meta name="description" content="Invitaciones digitales animadas para XV años, bodas, baby shower y fiestas infantiles. Cada fiesta en su propio mundo: se abren con un toque, cuentan los días y reciben confirmaciones por WhatsApp.">
+<title>La magia de Odette · Invitaciones digitales animadas</title>
+<meta name="description" content="La magia de Odette: invitaciones digitales animadas para bodas, XV años, baby shower y fiestas infantiles. Cada fiesta en su propio mundo: se abren con un toque, cuentan los días y reciben confirmaciones por WhatsApp.">
 <link rel="canonical" href="https://lamagiadeodette.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="La magia de Odette">
 <meta property="og:url" content="https://lamagiadeodette.com/">
-<meta property="og:title" content="Érase una fiesta · Invitaciones digitales animadas">
-<meta property="og:description" content="Princesas, concierto, boda, juguetes, emociones, espacio o baby shower: tu invitación en su propio mundo.">
+<meta property="og:title" content="La magia de Odette · Invitaciones digitales animadas">
+<meta property="og:description" content="Érase una vez tu fiesta. Boda, XV años, juguetes, concierto, baby shower, espacio o emociones: tu invitación en su propio mundo.">
 <meta property="og:image" content="https://lamagiadeodette.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
@@ -70,7 +71,7 @@ a{color:inherit}
 .nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
 .logo{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1;text-decoration:none;white-space:nowrap}
-.logo b{font-style:normal;font-weight:400;color:var(--accent)}
+.logo b{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45em;color:var(--accent);margin-left:.08em}
 .nav nav{display:flex;align-items:center;gap:18px}
 .nav nav a.l{font-size:.86rem;text-decoration:none;color:var(--muted)}
 .nav nav a.l:hover{color:var(--fg)}
@@ -98,8 +99,10 @@ a{color:inherit}
 .world-tag{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .world-tag b{color:var(--fg);font-weight:600}
 @media (max-width:860px){
-  .hero{padding-block:100px 56px}
-  .hero .inner{grid-template-columns:1fr;gap:40px}
+  .hero{padding-block:92px 28px}
+  .hero .inner{grid-template-columns:1fr;gap:28px}
+  .hero .facts{margin-top:24px}
+  .hero-phone .phone{width:min(230px,60vw)}
 }
 
 /* ---------- Teléfono ---------- */
@@ -263,7 +266,7 @@ a{color:inherit}
 .capn{font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .capn b{color:var(--accent)}
 @media (max-width:860px){
-  .chapter{min-height:auto;padding-block:72px}
+  .chapter{min-height:auto;padding-block:56px}
   .chapter .inner,.chapter:nth-of-type(even) .inner{grid-template-columns:1fr;gap:36px;justify-items:center}
   .chapter:nth-of-type(even) .txt{order:0}
   .txt{text-align:left;width:100%}
@@ -277,7 +280,7 @@ a{color:inherit}
 .capbar .dots i.on{background:var(--accent);transform:scale(1.4)}
 
 /* ---------- Interludio ---------- */
-.interlude{padding-block:80px 40px;text-align:center}
+.interlude{min-height:60svh;display:flex;flex-direction:column;justify-content:center;padding-block:72px;text-align:center}
 .interlude p{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25;max-width:24ch;margin:0 auto;text-wrap:balance}
 .interlude span{display:block;margin-top:14px;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 
@@ -303,6 +306,7 @@ select option{background:#130f1c;color:#f4ecff}
 /* ---------- Incluye, pasos, precios ---------- */
 .block{padding-block:88px}
 .block .head{max-width:640px;margin-bottom:36px}
+.tale{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.3;color:var(--fg);margin:0 0 10px;opacity:.9}
 .inc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .inc div{background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:4px}
 .inc b{font-weight:600}
@@ -317,7 +321,7 @@ select option{background:#130f1c;color:#f4ecff}
 
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
-.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 30px 60px -30px rgba(232,194,122,.35)}
+.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 30px 60px -30px color-mix(in srgb,var(--accent) 45%,transparent)}
 .plan .badge{position:absolute;top:-12px;left:24px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--ink)}
 .plan h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1.8rem}
 .plan .price{font-family:var(--serif);font-size:3rem;line-height:1}
@@ -385,29 +389,29 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
 
 <header class="nav gutter">
   <div class="inner">
-    <a class="logo" href="#inicio">Érase una <b>fiesta</b></a>
+    <a class="logo" href="#inicio" aria-label="La magia de Odette, inicio">La magia de <b>Odette</b></a>
     <nav>
       <a class="l" href="#mundos">Mundos</a>
       <a class="l" href="#tu-turno">Pruébalo</a>
       <a class="l" href="#precios">Precios</a>
-      <a class="btn solid sm" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20quiero%20cotizar%20una%20invitaci%C3%B3n%20digital">Cotizar</a>
+      <a class="btn solid sm" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20quiero%20cotizar%20una%20invitaci%C3%B3n%20digital">Cotizar</a>
     </nav>
   </div>
 </header>
 
-<div class="capbar" id="capbar" aria-hidden="true"><span id="capname">Capítulo I · Princesas</span><span class="dots" id="capdots"></span></div>
+<div class="capbar" id="capbar" aria-hidden="true"><span id="capname">Capítulo I · Boda</span><span class="dots" id="capdots"></span></div>
 
 <main>
   <!-- Prólogo -->
   <section class="hero gutter" id="inicio" data-world="prologo">
     <div class="inner">
       <div>
-        <div class="eyebrow">Invitaciones digitales animadas</div>
+        <div class="eyebrow">La magia de Odette · Invitaciones digitales</div>
         <h1>Érase una vez <em>tu fiesta.</em></h1>
-        <p class="lead">Una invitación que se abre con un toque, cuenta los días que faltan y te manda las confirmaciones por WhatsApp. Baja despacio: esta página va a cambiar de mundo frente a ti.</p>
+        <p class="lead">Una invitación que se abre con un toque, cuenta los días que faltan y te manda las confirmaciones por WhatsApp. Baja despacio: con cada capítulo, la magia cambia esta página de mundo frente a ti.</p>
         <div class="cta-row">
-          <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20quiero%20mi%20invitaci%C3%B3n%20digital">Quiero mi invitación</a>
-          <a class="btn" href="#mundos">Cruzar los mundos ↓</a>
+          <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20quiero%20mi%20invitaci%C3%B3n%20digital">Quiero mi invitación</a>
+          <a class="btn" href="#mundos">Empezar el cuento ↓</a>
         </div>
         <div class="facts">
           <div><b>48 h</b><span>primer borrador</span></div>
@@ -417,83 +421,83 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
       </div>
       <div class="hero-phone">
         <div class="phone"><div class="glass" id="heroGlass"></div></div>
-        <div class="world-tag">Mundo · <b id="heroTag">Princesas</b></div>
+        <div class="world-tag">Mundo · <b id="heroTag">Boda</b></div>
       </div>
     </div>
   </section>
 
-  <div class="interlude gutter" id="mundos" data-world="prologo">
-    <p>Había una vez una fiesta que quería ser recordada. Y descubrió que podía ser cualquier mundo.</p>
+  <div class="interlude gutter" id="mundos" data-world="boda">
+    <p>Había una vez una fiesta que quería ser recordada. Bastó un toque de magia para que pudiera ser cualquier mundo.</p>
     <span>Siete mundos · siete invitaciones</span>
   </div>
 
-  <section class="chapter gutter" data-world="princesa" data-cap="I · Princesas">
+  <section class="chapter gutter" data-world="boda" data-cap="I · Boda">
     <div class="inner">
       <div class="txt">
-        <div class="capn">Capítulo <b>I</b> · Princesas</div>
-        <p class="story">Primero llegó una niña que cumplía quince y quería ser reina por una noche.</p>
-        <h2>Una tiara de cristal</h2>
-        <p>Su invitación se abre como un libro de cuento. Tiene estrellas fugaces, polvo dorado y destellos que siguen el dedo de quien la toca.</p>
-        <ul class="chips"><li>Libro que se abre</li><li>Estrellas fugaces</li><li>Programa en capítulos</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Princesas">Quiero este mundo</a>
-      </div>
-      <div class="phone"><div class="glass" data-screen="princesa"></div></div>
-    </div>
-  </section>
-
-  <section class="chapter gutter" data-world="concierto" data-cap="II · Concierto">
-    <div class="inner">
-      <div class="txt">
-        <div class="capn">Capítulo <b>II</b> · Concierto</div>
-        <p class="story">Su prima prefería los escenarios. Quería ver su nombre en la pantalla gigante.</p>
-        <h2>XV Tour</h2>
-        <p>La invitación es un boleto de concierto. Hay reflectores que barren el cielo, un público con lightsticks y una cuenta regresiva que dice D-21.</p>
-        <ul class="chips"><li>Boleto de entrada</li><li>Setlist de la noche</li><li>Photocards</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Concierto">Quiero este mundo</a>
-      </div>
-      <div class="phone"><div class="glass" data-screen="concierto"></div></div>
-    </div>
-  </section>
-
-  <section class="chapter gutter" data-world="boda" data-cap="III · Boda">
-    <div class="inner">
-      <div class="txt">
-        <div class="capn">Capítulo <b>III</b> · Boda</div>
-        <p class="story">Después, dos personas tenían una historia que contar, y querían que empezara con un sobre lacrado.</p>
+        <div class="capn">Capítulo <b>I</b> · Boda</div>
+        <p class="story">La primera magia fue para dos personas que tenían una historia que contar, y querían que empezara con un sobre lacrado.</p>
         <h2>Nos casamos</h2>
         <p>Al abrirla caen pétalos y el día se cuenta en capítulos. Padrinos, hospedaje y mesa de regalos van en el mismo link.</p>
         <ul class="chips"><li>Sobre con sello</li><li>Pétalos animados</li><li>Padrinos y regalos</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20quiero%20una%20invitaci%C3%B3n%20para%20boda">Quiero este mundo</a>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20quiero%20una%20invitaci%C3%B3n%20para%20boda">Quiero este mundo</a>
       </div>
       <div class="phone"><div class="glass" data-screen="boda"></div></div>
     </div>
   </section>
 
-  <section class="chapter gutter" data-world="juguetes" data-cap="IV · Juguetes">
+  <section class="chapter gutter" data-world="princesa" data-cap="II · Princesas">
     <div class="inner">
       <div class="txt">
-        <div class="capn">Capítulo <b>IV</b> · Juguetes</div>
-        <p class="story">El más pequeño soñaba con un cuarto donde los juguetes cobraran vida.</p>
+        <div class="capn">Capítulo <b>II</b> · Princesas</div>
+        <p class="story">Al caer la noche llegó una niña que cumplía quince y quería ser reina por una noche.</p>
+        <h2>Una tiara de cristal</h2>
+        <p>Su invitación se abre como un libro de cuento. Tiene estrellas fugaces, polvo dorado y destellos que siguen el dedo de quien la toca.</p>
+        <ul class="chips"><li>Libro que se abre</li><li>Estrellas fugaces</li><li>Programa en capítulos</li></ul>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Princesas">Quiero este mundo</a>
+      </div>
+      <div class="phone"><div class="glass" data-screen="princesa"></div></div>
+    </div>
+  </section>
+
+  <section class="chapter gutter" data-world="juguetes" data-cap="III · Juguetes">
+    <div class="inner">
+      <div class="txt">
+        <div class="capn">Capítulo <b>III</b> · Juguetes</div>
+        <p class="story">A la mañana siguiente, su hermanito despertó soñando con un cuarto donde los juguetes cobraran vida.</p>
         <h2>¡A jugar!</h2>
         <p>Los bloques caen y forman su nombre. Hay colores de crayola y botones que dan ganas de apretar. Es un mundo hecho para él, sin personajes de película.</p>
         <ul class="chips"><li>Su nombre en bloques</li><li>Colores de crayola</li><li>Confirmar en un toque</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Juguetes">Quiero este mundo</a>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Juguetes">Quiero este mundo</a>
       </div>
       <div class="phone"><div class="glass" data-screen="juguetes"></div></div>
     </div>
   </section>
 
-  <section class="chapter gutter" data-world="emociones" data-cap="V · Emociones">
+  <section class="chapter gutter" data-world="concierto" data-cap="IV · Concierto">
     <div class="inner">
       <div class="txt">
-        <div class="capn">Capítulo <b>V</b> · Emociones</div>
-        <p class="story">Su hermana quería que cada invitado sintiera algo al abrirla.</p>
-        <h2>Todo lo que siento</h2>
-        <p>Los colores se mezclan como emociones y el fondo nunca está quieto. Cada invitado responde una pregunta: ¿cómo te sientes de venir?</p>
-        <ul class="chips"><li>Fondo que respira</li><li>Selector de emociones</li><li>Mensajes para ella</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Emociones">Quiero este mundo</a>
+        <div class="capn">Capítulo <b>IV</b> · Concierto</div>
+        <p class="story">Su prima, en cambio, prefería los escenarios. Quería ver su nombre en la pantalla gigante.</p>
+        <h2>XV Tour</h2>
+        <p>La invitación es un boleto de concierto. Hay reflectores que barren el cielo, un público con lightsticks y una cuenta regresiva que dice D-21.</p>
+        <ul class="chips"><li>Boleto de entrada</li><li>Setlist de la noche</li><li>Photocards</li></ul>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Concierto">Quiero este mundo</a>
       </div>
-      <div class="phone"><div class="glass" data-screen="emociones"></div></div>
+      <div class="phone"><div class="glass" data-screen="concierto"></div></div>
+    </div>
+  </section>
+
+  <section class="chapter gutter" data-world="baby" data-cap="V · Baby shower">
+    <div class="inner">
+      <div class="txt">
+        <div class="capn">Capítulo <b>V</b> · Baby shower</div>
+        <p class="story">Cuando se apagaron las luces, en otra casa alguien esperaba a una persona que todavía no conocía.</p>
+        <h2>Alguien muy pequeñito</h2>
+        <p>Nubes que pasan despacio, globos que flotan y un libro donde cada invitado deja un deseo para el bebé.</p>
+        <ul class="chips"><li>Nubes y globos</li><li>Libro de deseos</li><li>Lluvia de regalos</li></ul>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20quiero%20una%20invitaci%C3%B3n%20para%20baby%20shower">Quiero este mundo</a>
+      </div>
+      <div class="phone"><div class="glass" data-screen="baby"></div></div>
     </div>
   </section>
 
@@ -501,27 +505,27 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
     <div class="inner">
       <div class="txt">
         <div class="capn">Capítulo <b>VI</b> · Espacio</div>
-        <p class="story">Otro niño quería despegar. Su fiesta tenía cuenta regresiva de lanzamiento.</p>
+        <p class="story">Más arriba de las nubes, otro niño quería despegar. Su fiesta tenía cuenta regresiva de lanzamiento.</p>
         <h2>Misión: cumpleaños</h2>
         <p>Planetas en órbita, un cohete listo y el itinerario como bitácora de misión. Aquí los invitados no confirman: abordan la nave.</p>
         <ul class="chips"><li>Cuenta T-menos</li><li>Planetas en órbita</li><li>Bitácora de misión</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20encant%C3%B3%20el%20mundo%20del%20Espacio">Quiero este mundo</a>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20encant%C3%B3%20el%20mundo%20del%20Espacio">Quiero este mundo</a>
       </div>
       <div class="phone"><div class="glass" data-screen="espacio"></div></div>
     </div>
   </section>
 
-  <section class="chapter gutter" data-world="baby" data-cap="VII · Baby shower">
+  <section class="chapter gutter" data-world="emociones" data-cap="VII · Emociones">
     <div class="inner">
       <div class="txt">
-        <div class="capn">Capítulo <b>VII</b> · Baby shower</div>
-        <p class="story">Y alguien más esperaba a una persona que todavía no conocía.</p>
-        <h2>Alguien muy pequeñito</h2>
-        <p>Nubes que pasan despacio, globos que flotan y un libro donde cada invitado deja un deseo para el bebé.</p>
-        <ul class="chips"><li>Nubes y globos</li><li>Libro de deseos</li><li>Lluvia de regalos</li></ul>
-        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20quiero%20una%20invitaci%C3%B3n%20para%20baby%20shower">Quiero este mundo</a>
+        <div class="capn">Capítulo <b>VII</b> · Emociones</div>
+        <p class="story">Y la última quería algo distinto: que cada invitado sintiera algo al abrirla.</p>
+        <h2>Todo lo que siento</h2>
+        <p>Los colores se mezclan como emociones y el fondo nunca está quieto. Cada invitado responde una pregunta: ¿cómo te sientes de venir?</p>
+        <ul class="chips"><li>Fondo que respira</li><li>Selector de emociones</li><li>Mensajes para ella</li></ul>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20encant%C3%B3%20el%20mundo%20de%20Emociones">Quiero este mundo</a>
       </div>
-      <div class="phone"><div class="glass" data-screen="baby"></div></div>
+      <div class="phone"><div class="glass" data-screen="emociones"></div></div>
     </div>
   </section>
 
@@ -530,8 +534,8 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
     <div class="inner">
       <div class="ctrl">
         <div class="eyebrow">Tu turno</div>
-        <h2>Escribe tu fiesta. Elige su mundo.</h2>
-        <p class="d">Pon el nombre y la frase. Luego toca un mundo y mira cómo cambia la invitación, y con ella toda la página.</p>
+        <h2>Ahora la magia es tuya.</h2>
+        <p class="d">Escribe el nombre y la frase. Toca un mundo y mira cómo cambia la invitación, y con ella toda la página.</p>
         <div class="fields">
           <label for="f-name">Nombre<input id="f-name" type="text" value="Valentina" maxlength="22" autocomplete="off"></label>
           <label for="f-line">Frase<input id="f-line" type="text" value="Mis XV años" maxlength="24" autocomplete="off"></label>
@@ -544,9 +548,10 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
   </section>
 
   <!-- Qué incluye -->
-  <section class="block gutter" data-world="prologo">
+  <section class="block gutter" data-world="boda">
     <div class="inner">
       <div class="head">
+        <p class="tale">Y para que nadie se perdiera la fiesta, cada invitación traía su propio hechizo.</p>
         <div class="eyebrow">Qué incluye</div>
         <h2 class="sec-h">Todo lo que tus invitados necesitan, en un solo link.</h2>
       </div>
@@ -563,9 +568,10 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
     </div>
   </section>
 
-  <section class="block gutter" data-world="prologo">
+  <section class="block gutter" data-world="baby">
     <div class="inner">
       <div class="head">
+        <p class="tale">Cada cuento empieza con una conversación.</p>
         <div class="eyebrow">Cómo funciona</div>
         <h2 class="sec-h">De tu idea a tu link en cuatro pasos.</h2>
       </div>
@@ -578,9 +584,10 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
     </div>
   </section>
 
-  <section class="block gutter" id="precios" data-world="prologo">
+  <section class="block gutter" id="precios" data-world="princesa">
     <div class="inner">
       <div class="head">
+        <p class="tale">Sin suscripciones ni letras chiquitas: la magia se paga una sola vez.</p>
         <div class="eyebrow">Precios</div>
         <h2 class="sec-h">Un solo pago por fiesta.</h2>
       </div>
@@ -589,29 +596,29 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
           <h3>Esencial</h3>
           <div class="price">$590 <small>MXN</small></div>
           <ul><li>Un mundo del catálogo con tus datos y fotos</li><li>Entrada, cuenta regresiva y ubicación</li><li>Confirmación por WhatsApp</li><li>Una ronda de cambios</li></ul>
-          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial">Elegir Esencial</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20interesa%20el%20paquete%20Esencial">Elegir Esencial</a>
         </article>
         <article class="plan pop">
           <span class="badge">La más pedida</span>
           <h3>Temática</h3>
           <div class="price">$990 <small>MXN</small></div>
           <ul><li>Todo lo de Esencial</li><li>Entrada y fondo hechos para tu tema</li><li>Itinerario narrado, vestimenta y galería</li><li>Dos rondas de cambios</li></ul>
-          <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20interesa%20el%20paquete%20Tem%C3%A1tica">Elegir Temática</a>
+          <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20interesa%20el%20paquete%20Tem%C3%A1tica">Elegir Temática</a>
         </article>
         <article class="plan">
           <h3>Boda y XV</h3>
           <div class="price">$1,690 <small>MXN</small></div>
           <ul><li>Todo lo de Temática</li><li>Padrinos, hospedaje y mesa de regalos</li><li>Pases con nombre por familia</li><li>Cambios hasta el día del evento</li></ul>
-          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%2C%20me%20interesa%20el%20paquete%20Boda%20y%20XV">Elegir Boda y XV</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525527149106?text=Hola%20La%20magia%20de%20Odette%2C%20me%20interesa%20el%20paquete%20Boda%20y%20XV">Elegir Boda y XV</a>
         </article>
       </div>
       <p class="extras">Extras: video vertical para estados +$290 · entrega en 24 h +30%. El link queda activo hasta 3 meses después de tu fiesta.</p>
     </div>
   </section>
 
-  <section class="block gutter" data-world="prologo">
+  <section class="block gutter" data-world="juguetes">
     <div class="inner">
-      <div class="head"><div class="eyebrow">Preguntas</div><h2 class="sec-h">Lo que todos nos preguntan.</h2></div>
+      <div class="head"><p class="tale">Antes de abrir el sobre, siempre hay preguntas.</p><div class="eyebrow">Preguntas</div><h2 class="sec-h">Lo que todos nos preguntan.</h2></div>
       <div class="faq">
         <details><summary>¿Funciona en cualquier celular?</summary><p>Sí. Se abre en el navegador sin descargar nada, y también se ve en computadora.</p></details>
         <details><summary>¿Pueden usar personajes de películas?</summary><p>No usamos personajes ni logos de marcas. Creamos un mundo original inspirado en lo que le gusta al festejado.</p></details>
@@ -624,9 +631,10 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
   <section class="contact gutter" id="contacto" data-world="prologo">
     <div class="inner">
       <div>
+        <p class="tale">Todos los cuentos de esta página ya tienen final feliz. Falta el tuyo.</p>
         <div class="eyebrow">Tu capítulo</div>
         <h2 class="sec-h">¿Qué historia cuenta tu fiesta?</h2>
-        <p style="color:var(--muted);max-width:40ch;margin:0">Cuéntanos en una línea y te respondemos por WhatsApp con una propuesta de mundo.</p>
+        <p style="color:var(--muted);max-width:40ch;margin:0">Cuéntanos en una línea y te respondemos por WhatsApp con una propuesta de mundo y su magia.</p>
         <div class="num"><code id="waNum">55 2714 9106</code><button class="btn sm" id="copyNum" type="button">Copiar número</button></div>
       </div>
       <form id="lead" novalidate>
@@ -635,7 +643,7 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
             <select id="l-type"><option>Boda</option><option selected>XV años</option><option>Cumpleaños infantil</option><option>Baby shower</option><option>Bautizo</option><option>Otra</option></select>
           </label>
           <label for="l-world">Mundo favorito
-            <select id="l-world"><option>Princesas</option><option>Concierto</option><option>Boda</option><option>Juguetes</option><option>Emociones</option><option>Espacio</option><option>Baby shower</option><option>Otro, se los cuento</option></select>
+            <select id="l-world"><option>Boda</option><option>Princesas</option><option>Juguetes</option><option>Concierto</option><option>Baby shower</option><option>Espacio</option><option>Emociones</option><option>Otro, se los cuento</option></select>
           </label>
         </div>
         <div class="two">
@@ -650,7 +658,7 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
 </main>
 
 <footer class="gutter" data-world="prologo">
-  <div class="inner"><span>Érase una fiesta · Invitaciones digitales animadas · Ciudad de México</span><span>bodgar.dev</span></div>
+  <div class="inner"><span>La magia de Odette · Invitaciones digitales animadas · Ciudad de México</span><span>Y su fiesta fue recordada para siempre. Fin.</span></div>
 </footer>
 
 <script>
@@ -659,7 +667,7 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
   function e(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function n(s){ return Math.max(3, String(s).length); }
 
-  var WORLDS = ['princesa','concierto','boda','juguetes','emociones','espacio','baby'];
+  var WORLDS = ['boda','princesa','juguetes','concierto','baby','espacio','emociones'];
   var LABEL = {princesa:'Princesas',concierto:'Concierto',boda:'Boda',juguetes:'Juguetes',emociones:'Emociones',espacio:'Espacio',baby:'Baby shower'};
   var SAMPLE = {
     princesa:{name:'Azul',line:'Mis XV años',date:'8 · Diciembre · 2026'},
@@ -759,10 +767,10 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
   var current = 'prologo';
   function setWorld(w){
     if(w === current) return; current = w; document.body.setAttribute('data-world', w);
-    if(reduce) drawStatic();
+    if(reduce) drawStatic(); else spell(w);
   }
   function pick(force){
-    var mid = window.innerHeight * 0.5, w = 'prologo', cap = null, ci = -1;
+    var mid = window.innerHeight * 0.68, w = 'prologo', cap = null, ci = -1;
     for(var i=0;i<secs.length;i++){
       var r = secs[i].getBoundingClientRect();
       if(r.top <= mid && r.bottom > mid){ w = secs[i].getAttribute('data-world'); cap = secs[i].getAttribute('data-cap'); ci = chapters.indexOf(secs[i]); break; }
@@ -783,7 +791,7 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
   var lead = document.getElementById('lead'), send = document.getElementById('leadSend');
   function buildLead(){
     var g = function(id){ return document.getElementById(id).value.trim(); };
-    var t = 'Hola, quiero una invitación de ' + g('l-type') + '.';
+    var t = 'Hola La magia de Odette, quiero una invitación de ' + g('l-type') + '.';
     if(g('l-name')) t += ' Soy ' + g('l-name') + '.';
     if(g('l-date')) t += ' La fiesta es el ' + g('l-date') + '.';
     t += ' Me gusta el mundo: ' + g('l-world') + '.';
@@ -871,6 +879,23 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
           ctx.fillStyle='rgba('+b.c+',.9)'; ctx.beginPath(); ctx.ellipse(x,b.y,s*.85,s,0,0,6.283); ctx.fill();
           ctx.fillStyle='rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(x-s*.3,b.y-s*.4,s*.18,s*.28,0,0,6.283); ctx.fill(); }); } }
   };
+  /* Polvo mágico: un trazo de chispas cruza la pantalla cada vez que cambia el mundo */
+  var ACC = {prologo:'232,194,122',princesa:'248,231,176',concierto:'201,178,255',boda:'168,135,74',juguetes:'232,69,44',emociones:'255,210,63',espacio:'255,138,61',baby:'233,121,159'};
+  var magic = [];
+  function spell(w){
+    if(!W) return; var c = ACC[w] || ACC.prologo, n = Math.round(Math.max(40, Math.min(110, W/10)));
+    magic.length = 0;
+    for(var i=0;i<n;i++){ var u = i/n;
+      magic.push({x:u*W+R(-12,12), y:H*(.66-.3*Math.sin(u*3.1416))+R(-26,26), vx:R(-.5,.5), vy:R(-1.3,-.2), s:R(2,5.5), l:1, d:R(.012,.024), dl:Math.round(u*22), c:c}); }
+  }
+  function drawMagic(){
+    if(!magic.length) return;
+    magic = magic.filter(function(m){
+      if(m.dl > 0){ m.dl--; return true; }
+      m.x += m.vx; m.y += m.vy; m.vy += .012; m.l -= m.d; if(m.l <= 0) return false;
+      glow(m.x, m.y, m.s*4, m.c, m.l*.35); spark(m.x, m.y, m.s*m.l+1, m.c, m.l); return true;
+    });
+  }
   var alpha = {}; Object.keys(S).forEach(function(k){ alpha[k] = k==='prologo' ? 1 : 0; });
   function size(){
     var dpr = Math.min(window.devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight;
@@ -884,6 +909,7 @@ footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap
       if(alpha[k] > .01){ ctx.globalAlpha = alpha[k]; S[k].draw(t); }
     });
     ctx.globalAlpha = 1;
+    drawMagic();
   }
   function drawStatic(){ Object.keys(alpha).forEach(function(k){ alpha[k] = k===current?1:0; }); frame(1000); }
   size(); pick();

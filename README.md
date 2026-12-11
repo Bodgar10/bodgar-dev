@@ -37,3 +37,10 @@ ver `supabase/aom/001_torneo.sql` (incluye cómo armar la liga y capturar result
 Página privada (sin enlaces desde el sitio, `noindex`), igual que `/xv-azul/`.
 Todo en `bodgar-31/`: `index.html` (los datos editables están en `CONFIG` al
 final), `fotos/` y `og.jpg` (vista previa 1200×630 para WhatsApp).
+
+## /erase-una-fiesta/ — La magia de Odette (lamagiadeodette.com)
+
+Página de invitaciones digitales, publicada en su propio dominio por el Worker
+`lamagiadeodette` (mismo repo, carpeta raíz `erase-una-fiesta`). Dominio en
+Akky con nameservers de Cloudflare. En bodgar.dev, `_redirects` manda la
+portada a lamagiadeodette.com; `og.png` y `ejemplos/` siguen aquí.
