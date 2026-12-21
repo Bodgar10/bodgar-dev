@@ -36,7 +36,7 @@ ver `supabase/aom/001_torneo.sql` (incluye cómo armar la liga y capturar result
 
 Página privada (sin enlaces desde el sitio, `noindex`), igual que `/xv-azul/`.
 Todo en `bodgar-31/`: `index.html` (los datos editables están en `CONFIG` al
-final), `fotos/` y `og.jpg` (vista previa 1200×630 para WhatsApp).
+final), `fotos/` y `og2.jpg` (vista previa 1200×630 para WhatsApp).
 
 ## /erase-una-fiesta/ — La magia de Odette (lamagiadeodette.com)
 
@@ -48,7 +48,7 @@ portada a lamagiadeodette.com; `og.png` y `ejemplos/` siguen aquí.
 ### lamagiadeodette.com/lucia/ — Invitación de Lucia (9 de enero de 2027)
 
 Privada (`noindex`). Todo en `erase-una-fiesta/lucia/`: `index.html`, `fondo.jpg`
-(esferas disco) y `og.jpg` (vista previa 1200×630 para WhatsApp). Gafete VIP que
+(esferas disco) y `og2.jpg` (vista previa 1200×630 para WhatsApp). Gafete VIP que
 se voltea, cuenta regresiva, detalles con Google Maps / Waze / Apple Maps y
 calendario, sobre con lacre que se abre al llegar al centro y boleto que arma el
 mensaje de confirmación para WhatsApp (55 3564 9982).
