@@ -48,8 +48,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mtip{position:fixed;z-index:80;right:80px;top:max(28px,calc(env(safe-area-inset-top) + 12px));font:italic 500 19px 'Cormorant Garamond',serif;color:#f3d99b;background:#0b0a09d9;border:1px solid #e6b85c55;border-radius:999px;padding:6px 16px;opacity:0;transform:translateX(10px);transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap}
 .mtip.ver{opacity:1;transform:none}
 
-.msgband{background:linear-gradient(#0000,#0707078c 30%)}
-.msgcard{width:min(340px,86vw);margin:0 auto;backface-visibility:visible;-webkit-backface-visibility:visible}
 </style>
 </head>
 <body class="gate">
@@ -143,19 +141,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <h1 class="ev"><b>LUCY FEST</b><span>09.01.2027</span></h1>
           <div class="code"><div class="bars" aria-hidden="true"></div><small>LUCY FEST · 090127</small></div>
         </article>
-      </div>
-    </div>
-  </div>
-  <div class="hint">
-    <span class="tap closed">Toca el gafete para abrir tu invitación</span>
-    <button class="ghost closed" id="flipBtn" type="button">Abrir el gafete</button>
-    <a class="ghost opened" href="#mensaje">Ver tu invitación ↓</a>
-  </div>
-</section>
-
-<div id="rest">
-<section class="band msgband" id="mensaje">
-        <article class="face msgcard" aria-label="Mensaje de Lucia">
+        <article class="face back" aria-label="Mensaje de Lucia">
           <div class="glit" aria-hidden="true"></div>
           <div class="slot"></div>
           <p class="msg" style="margin-top:30px">Voy a celebrar la vida y quiero festejarlo al lado de la gente que quiero y quienes todos los días hacen mi vida especial...</p>
@@ -163,7 +149,18 @@ button{font:inherit;color:inherit;cursor:pointer}
           <p class="sig">Lucia</p>
           <div class="code end">AHÍ NOS VEMOS</div>
         </article>
+      </div>
+    </div>
+  </div>
+  <div class="hint">
+    <span class="tap closed">Toca el gafete para abrirlo</span>
+    <button class="ghost closed" id="flipBtn" type="button">Abrir el gafete</button>
+    <a class="ghost opened" href="#detalles">Ver los detalles ↓</a>
+    <button class="ghost opened" id="flipBack" type="button">Voltear otra vez</button>
+  </div>
 </section>
+
+<div id="rest">
 <!-- ===== Cuenta regresiva ===== -->
 <style>
 .count-band{background:#070707d9;border-block:1px solid var(--line)}
@@ -469,7 +466,8 @@ footer small{color:var(--dim)}
   mbtn.addEventListener('click', () => { if (musica.paused) { porUsuario = false; tocar(); } else { porUsuario = true; musica.pause(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!musica.paused) { musica.pause(); musica.dataset.auto = '1'; } } else if (musica.dataset.auto) { delete musica.dataset.auto; tocar(); } });
   const flip = () => {
-    if (!body.classList.contains('on')) { body.classList.add('on'); body.classList.remove('gate'); rain(70); tocar(); setTimeout(() => { const m = document.getElementById('mensaje'); if (m) m.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, RM ? 0 : 1400); }
+    card.classList.toggle('flip');
+    if (!body.classList.contains('on')) { body.classList.add('on'); body.classList.remove('gate'); rain(70); tocar(); }
   };
   let a = 0, v = 0, drag = false, sx = 0, moved = false, base = 0;
   const step = () => {
@@ -495,6 +493,7 @@ footer small{color:var(--dim)}
   card.addEventListener('pointerup', () => { if (!drag) return; drag = false; if (!moved) flip(); else v *= 1.5; });
   card.addEventListener('pointercancel', () => { drag = false; });
   $('#flipBtn').addEventListener('click', flip);
+  $('#flipBack').addEventListener('click', flip);
 
   /* Cuenta regresiva con números que giran */
   const target = Date.parse('2027-01-09T19:30:00-06:00');
