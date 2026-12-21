@@ -44,3 +44,11 @@ Página de invitaciones digitales, publicada en su propio dominio por el Worker
 `lamagiadeodette` (mismo repo, carpeta raíz `erase-una-fiesta`). Dominio en
 Akky con nameservers de Cloudflare. En bodgar.dev, `_redirects` manda la
 portada a lamagiadeodette.com; `og.png` y `ejemplos/` siguen aquí.
+
+### lamagiadeodette.com/lucia/ — Invitación de Lucia (9 de enero de 2027)
+
+Privada (`noindex`). Todo en `erase-una-fiesta/lucia/`: `index.html`, `fondo.jpg`
+(esferas disco) y `og.jpg` (vista previa 1200×630 para WhatsApp). Gafete VIP que
+se voltea, cuenta regresiva, detalles con Google Maps / Waze / Apple Maps y
+calendario, sobre con lacre que se abre al llegar al centro y boleto que arma el
+mensaje de confirmación para WhatsApp (55 3564 9982).
