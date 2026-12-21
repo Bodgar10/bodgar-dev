@@ -52,3 +52,11 @@ Privada (`noindex`). Todo en `erase-una-fiesta/lucia/`: `index.html`, `fondo.jpg
 se voltea, cuenta regresiva, detalles con Google Maps / Waze / Apple Maps y
 calendario, sobre con lacre que se abre al llegar al centro y boleto que arma el
 mensaje de confirmación para WhatsApp (55 3564 9982).
+
+### lamagiadeodette.com/lucy-fest/ — Lucy Fest, versión girly (misma clienta)
+
+Segunda propuesta para la clienta; `/lucia/` se queda como la primera. Privada
+(`noindex`). `erase-una-fiesta/lucy-fest/`: `index.html`, `fondo.jpg` (collage) y
+`og.jpg`. La música se toma de `../lucia/musica/atomic.mp3`. Acepta
+`?para=Nombre` (o `#para-Nombre`) para saludar al invitado y llenar su boleto.
+
