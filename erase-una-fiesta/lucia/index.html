@@ -35,6 +35,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* la caligrafía se sale de su caja: espacio para que el dorado no la recorte */
 .sig,.night,footer p{padding:.12em .45em .22em;overflow:visible;line-height:1.25!important}
+
+/* ===== Música ===== */
+.mbtn{position:fixed;z-index:80;right:16px;top:max(16px,env(safe-area-inset-top));width:54px;height:54px;border-radius:50%;border:1px solid #f3d58c;background:#0b0a09e6;box-shadow:0 0 12px #e6b85c88,inset 0 0 10px #e6b85c33;display:grid;place-items:center;padding:0;transition:opacity .6s,transform .6s}
+.gate .mbtn{opacity:0;transform:scale(.6);pointer-events:none}
+.eq{display:flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{width:3px;height:6px;border-radius:2px;background:var(--goldg)}
+.mbtn.on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.mbtn.on .eq i:nth-child(2){animation-delay:-.3s}.mbtn.on .eq i:nth-child(3){animation-delay:-.6s}.mbtn.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:4px}to{height:20px}}
+.mbtn:not(.on)::after{content:"";position:absolute;width:34px;height:1.5px;background:#f3d58c;transform:rotate(-45deg)}
+.mtip{position:fixed;z-index:80;right:80px;top:max(28px,calc(env(safe-area-inset-top) + 12px));font:italic 500 19px 'Cormorant Garamond',serif;color:#f3d99b;background:#0b0a09d9;border:1px solid #e6b85c55;border-radius:999px;padding:6px 16px;opacity:0;transform:translateX(10px);transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap}
+.mtip.ver{opacity:1;transform:none}
 </style>
 </head>
 <body class="gate">
@@ -108,6 +120,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gate .stage{height:100svh}
 .on .closed,body:not(.on) .opened{display:none}
 </style>
+<audio id="musica" src="musica/atomic.mp3" preload="auto" loop></audio>
+<button class="mbtn" id="mbtn" type="button" aria-pressed="false" aria-label="Poner la música"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<span class="mtip" id="mtip" aria-hidden="true">♪ Atomic · Blondie</span>
 <div class="bgimg" aria-hidden="true"></div>
 <section class="stage" id="stage" aria-label="Gafete VIP de Lucia">
   <div id="sparks" aria-hidden="true"></div>
@@ -434,9 +449,24 @@ footer small{color:var(--dim)}
   /* El gafete baja al cargar y se abre al tocarlo */
   setTimeout(() => body.classList.add('live'), RM ? 0 : 250);
   const hang = $('#hang'), card = $('#card');
+
+  /* Música: empieza al abrir el gafete */
+  const musica = $('#musica'), mbtn = $('#mbtn'), mtip = $('#mtip');
+  let porUsuario = false, sono = false;
+  const pinta = () => { const on = !musica.paused; mbtn.classList.toggle('on', on); mbtn.setAttribute('aria-pressed', String(on)); mbtn.setAttribute('aria-label', on ? 'Pausar la música' : 'Poner la música'); };
+  const subir = () => { let v = 0; musica.volume = 0; const k = setInterval(() => { v += .04; musica.volume = Math.min(.8, v); if (v >= .8) clearInterval(k); }, 80); };
+  const tocar = () => {
+    if (porUsuario || !musica.paused) return;
+    if (!sono) { sono = true; subir(); }
+    const pr = musica.play();
+    if (pr && pr.then) pr.then(() => { pinta(); mtip.classList.add('ver'); setTimeout(() => mtip.classList.remove('ver'), 3500); }).catch(pinta);
+  };
+  musica.addEventListener('play', pinta); musica.addEventListener('pause', pinta);
+  mbtn.addEventListener('click', () => { if (musica.paused) { porUsuario = false; tocar(); } else { porUsuario = true; musica.pause(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!musica.paused) { musica.pause(); musica.dataset.auto = '1'; } } else if (musica.dataset.auto) { delete musica.dataset.auto; tocar(); } });
   const flip = () => {
     card.classList.toggle('flip');
-    if (!body.classList.contains('on')) { body.classList.add('on'); body.classList.remove('gate'); rain(70); }
+    if (!body.classList.contains('on')) { body.classList.add('on'); body.classList.remove('gate'); rain(70); tocar(); }
   };
   let a = 0, v = 0, drag = false, sx = 0, moved = false, base = 0;
   const step = () => {
