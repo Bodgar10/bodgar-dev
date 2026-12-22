@@ -53,6 +53,15 @@ se voltea, cuenta regresiva, detalles con Google Maps / Waze / Apple Maps y
 calendario, sobre con lacre que se abre al llegar al centro y boleto que arma el
 mensaje de confirmación para WhatsApp (55 3564 9982).
 
+### lamagiadeodette.com/paola-rodrigo/ — Boda de Paola & Rodrigo (18 de febrero de 2027)
+
+Privada (`noindex`). `erase-una-fiesta/paola-rodrigo/`: `index.html`, `fonts/`, `img/`
+(sobre de la portada, textura de papel, pétalos y ramita en WebP) y `og.jpg`.
+Sobre café con doble encaje que se arruga y brilla al tocarlo, lacre que se rompe,
+carta de algodón y pétalos de rosa que se pueden tocar. Ligas personales con pases:
+`#nombre-del-invitado-N` (ej. `#familia-hernandez-lopez-4`) o la lista `INVITADOS`
+del código. El WhatsApp para confirmar (`WA`) sigue vacío hasta que lo den.
+
 ### lamagiadeodette.com/lucy-fest/ — Lucy Fest, versión girly (misma clienta)
 
 Segunda propuesta para la clienta; `/lucia/` se queda como la primera. Privada
