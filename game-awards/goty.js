@@ -10,10 +10,10 @@ const G = [
  bg:"linear-gradient(#2A1B52,#5B3A8C 55%,#D98A2B)",deco:"dunes",fx:[{sh:"dot",k:"drift",col:["#F2C46B","#FFE2A0"],n:40,s:[2,5],d:[6,12]}]},
 {id:"balatro",t:"Balatro",p:"sw2",h:"40 h",st:"Terminado",el:1,c1:"#2F6BD8",c2:"#E3403A",mo:"BA",
  em:"Una obsesión brutal",n:["Más de 15 horas en los primeros 4 días","Nominado al GOTY 2025","Hace perfecto lo que se propone: un juego de cartas que no puedes soltar"],
- bg:"repeating-linear-gradient(0deg,#0000 0 3px,#0002 3px 4px),radial-gradient(circle at 70% 50%,#3A7A6B,#1E3A44 70%)",deco:"cards",fx:[{sh:"ch",ch:"♠"+T,k:"fall",col:["#F2F2F2"],n:8,s:[26,44],d:[7,12]},{sh:"ch",ch:"♥"+T,k:"fall",col:["#FF5A4E"],n:8,s:[26,44],d:[7,12]},{sh:"ch",ch:"♦"+T,k:"fall",col:["#FF5A4E"],n:6,s:[26,40],d:[7,12]},{sh:"ch",ch:"♣"+T,k:"fall",col:["#9EC9FF"],n:6,s:[26,40],d:[7,12]}]},
+ bg:"radial-gradient(circle at 70% 50%,#2E6E62,#13262E 70%)",deco:"cards",fx:[{sh:"ch",ch:"♠"+T,k:"fall",col:["#F2F2F2"],n:8,s:[26,44],d:[7,12]},{sh:"ch",ch:"♥"+T,k:"fall",col:["#FF5A4E"],n:8,s:[26,44],d:[7,12]},{sh:"ch",ch:"♦"+T,k:"fall",col:["#FF5A4E"],n:6,s:[26,40],d:[7,12]},{sh:"ch",ch:"♣"+T,k:"fall",col:["#9EC9FF"],n:6,s:[26,40],d:[7,12]}]},
 {id:"tennis",t:"Mario Tennis Fever",p:"sw2",h:"30 h+",st:"Terminado",el:1,c1:"#E52521",c2:"#F7D51D",mo:"MT",
  em:"El único que me enganchó desde el día uno",n:["Se conecta con el pádel que juego 4 veces por semana","Las raquetas de poder le dan estrategia","El que más se presta para jugar un rato y soltar"],
- bg:"linear-gradient(#2A8BD8 0 45%,#2E9E58 45%)",deco:"court",fx:[{sh:"dot",k:"bounce",col:["#E8F55A"],n:6,s:[22,30],d:[1.4,2.4]}]},
+ bg:"linear-gradient(#3A9BE8,#1E5FA8 44%,#2E8F4E 44%,#1A5A32)",deco:"court",fx:[{sh:"dot",k:"bounce",col:["#E8F55A"],n:6,s:[22,30],d:[1.4,2.4]}]},
 {id:"acs",t:"Assassin's Creed Shadows",p:"sw2",h:"30 h",st:"No terminado",el:1,c1:"#A31D24",c2:"#F1E6D0",mo:"AC",
  em:"Una buena entrada a la saga",n:["Mi primer Assassin's Creed","El Japón feudal se ve impresionante","Entra a concurso por horas, aunque no lo voy a retomar"],
  bg:"linear-gradient(#1C1B2E,#4A2238 60%,#A31D24)",deco:"torii",fx:[{sh:"sq",k:"rise",col:["#FF9A3C","#FFC46B"],n:14,s:[10,16],d:[9,15]},{sh:"petal",k:"fall",col:["#F6B6C8"],n:18,s:[10,16],d:[8,14]}]},
@@ -58,7 +58,7 @@ const G = [
  bg:"#1E1630",deco:"ink",fx:[{sh:"dot",k:"splat",col:["#F02D7D","#C6F31B","#2DE0F0"],n:16,s:[40,90],d:[3,5]}]},
 {id:"aw",t:"Advance Wars",p:"sw2",h:"8 h",st:"Archivado",el:0,c1:"#E23B2E",c2:"#2C6BD3",mo:"AW",
  em:"Para pasar el rato, nada más",n:["Lento y básico: a las 8 horas seguía sintiéndose como tutorial","No lo voy a retomar"],
- bg:"repeating-conic-gradient(#6DBA4A 0 25%,#5EA83F 0 50%) 0 0/60px 60px",deco:"tanks",fx:[]},
+ bg:"radial-gradient(circle at 70% 40%,#3E8F4A,#163A1E 70%)",deco:"tanks",fx:[]},
 {id:"dbz",t:"Dragon Ball: Sparking Zero",p:"sw2",h:"3 h",st:"En progreso",el:0,c1:"#F28C28",c2:"#1C4FA0",mo:"DB",
  em:"Me falta explotarlo",n:["Lo dejé por otros juegos","Fuera de concurso este año"],
  bg:"radial-gradient(circle at 70% 55%,#FFE07A,#F28C28 30%,#1C4FA0 75%)",deco:"balls",fx:[{sh:"line",k:"rise",col:["#FFF3A0","#FFFFFF"],n:26,s:[30,70],d:[.8,1.6]}]},
@@ -88,7 +88,7 @@ const G = [
  bg:"radial-gradient(circle at 70% 50%,#2F8FD8,#123A66 55%,#081A30)",deco:"mako",fx:[{sh:"dot",k:"rise",col:["#9FD8FF","#FFFFFF"],n:30,s:[3,7],d:[6,12]}]},
 {id:"gta6",t:"Grand Theft Auto VI",p:"ps5",h:"70 h+",st:"En curso",el:1,c1:"#FF2E88",c2:"#FF9A3C",mo:"VI",
  em:"No quiero que se acabe",n:["El final del capítulo 1 es una obra de arte","Lucía madura y terminas queriéndola","Jason y Lucía se sienten un equipo de verdad","Disfruto hasta lo cotidiano: gasolina, cajero, ahorrar","Jugarlo con mi esposa y Azul fue de lo mejor del año","Peros: al principio, misiones lineales y poca libertad para decidir","El último juego que cuenta para 2026"],
- bg:"linear-gradient(#1A0B33 0 30%,#5A1A7A 30% 46%,#D8236E 46% 60%,#FF6B3D 60% 72%,#1A0B33 72%)",deco:"vice",fx:[{sh:"dot",k:"twk",col:["#FF2E88","#2DE0F0","#FFD25A"],n:24,s:[3,6],d:[2,4]}]}
+ bg:"linear-gradient(#1C0B3A,#5A1A7A 30%,#D8236E 55%,#FF7A45 70%,#FFB35A 78%,#2A0E3F 78%,#12061F)",deco:"vice",fx:[{sh:"dot",k:"twk",col:["#FF2E88","#2DE0F0","#FFD25A"],n:24,s:[3,6],d:[2,4]}]}
 ];
 const byId = Object.fromEntries(G.map(g => [g.id, g]));
 const $ = i => document.getElementById(i);
@@ -98,8 +98,6 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- Portada ---------- */
-const ht = $("htitle");
-ht.innerHTML = ht.textContent.split(" ").map((w, i) => `<span style="animation-delay:${i * 0.12}s">${w}</span>`).join(" ");
 $("hstars").innerHTML = Array.from({length: 46}, () => `<i style="left:${rnd(0,100)}%;top:${rnd(0,38)}%;animation-delay:${rnd(0,3)}s"></i>`).join("");
 const tk = G.map(g => `<span style="color:${g.c2 == "#15151C" || g.c2 == "#141414" || g.c2 == "#0D111A" || g.c2 == "#1E2230" ? g.c1 : g.c2}">${g.t}</span><span style="color:#FFD25A">✦${T}</span>`).join("");
 $("ticker").innerHTML = tk + tk;
@@ -156,9 +154,10 @@ const D = {
   tri: () => `<svg class="bob" style="right:8%;top:10%;width:min(40vw,340px);filter:drop-shadow(0 0 24px #FFD25A)" viewBox="0 0 200 174"><g fill="#FFD25A" stroke="#B8860B" stroke-width="3"><path d="M100 4 148 87H52Z"/><path d="M52 87 100 170H4Z"/><path d="M148 87 196 170H100Z"/></g></svg>
     <div class="navi" style="animation-duration:11s"></div>
     <svg style="left:0;right:0;bottom:0;width:100%" viewBox="0 0 1000 160" preserveAspectRatio="none"><path d="M0 160V90Q120 30 240 80T480 70T720 90T1000 60V160Z" fill="#0E2A1A"/></svg>`,
-  vice: () => `<svg style="right:6%;top:6%;width:min(40vw,360px)" viewBox="0 0 100 100"><defs><clipPath id="vsun"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#FFD25A"/><g fill="#5A1A7A" clip-path="url(#vsun)">${[58, 68, 76, 84, 90].map((y, i) => `<rect x="0" y="${y}" width="100" height="${2 + i}"/>`).join("")}</g></svg>
-    <svg style="left:0;right:0;bottom:0;width:100%;height:30%" viewBox="0 0 1000 200" preserveAspectRatio="none"><rect width="1000" height="200" fill="#1A0B33"/><g stroke="#FF2E88" stroke-width="2">${Array.from({length: 15}, (_, i) => `<path d="M${500 + (i - 7) * 50} 0L${500 + (i - 7) * 260} 200"/>`).join("")}${[20, 50, 95, 150].map(y => `<path d="M0 ${y}H1000"/>`).join("")}</g></svg>
-    <svg class="palm" style="left:auto;right:30%;bottom:26%;width:150px;fill:#140622" viewBox="0 0 180 260">${PALM}</svg><svg class="palm" style="left:auto;right:-10px;bottom:26%;width:190px;fill:#140622;animation-delay:-2s" viewBox="0 0 180 260">${PALM}</svg>`
+  vice: () => `<svg class="glow" style="right:4%;top:18%;width:min(46vw,440px)" viewBox="0 0 100 100"><defs><radialGradient id="vsun"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".45" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF6B3D" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#vsun)"/></svg>
+    <svg style="left:0;right:0;bottom:22%;width:100%;height:34%" viewBox="0 0 1000 200" preserveAspectRatio="none"><g fill="#1A0726">${[[520,90,40],[566,40,46],[618,110,30],[654,20,52],[712,70,38],[756,0,60],[822,60,44],[872,100,34],[912,30,50],[968,80,32]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${200 - y}"/>`).join("")}</g><g fill="#FFC86B" opacity=".8">${Array.from({length: 46}, () => `<rect x="${Math.round(rnd(526, 990))}" y="${Math.round(rnd(40, 190))}" width="3" height="4"/>`).join("")}</g></svg>
+    <svg style="left:0;right:0;bottom:0;width:100%;height:22%" viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B8A" stop-opacity=".55"/><stop offset="1" stop-color="#12061F" stop-opacity="0"/></linearGradient></defs><rect width="1000" height="100" fill="url(#vsea)"/></svg>
+    <svg class="palm" style="left:auto;right:34%;bottom:20%;width:150px;fill:#140622" viewBox="0 0 180 260">${PALM}</svg><svg class="palm" style="left:auto;right:-10px;bottom:18%;width:200px;fill:#140622;animation-delay:-2s" viewBox="0 0 180 260">${PALM}</svg>`
 };
 
 function particles(list) {
