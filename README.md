@@ -32,6 +32,15 @@ entre amigos. HTML/CSS/JS sueltos en `aom/x7k2/`, sin el rastreador `t.js`.
 Datos en el proyecto de Supabase de Rally, esquema privado `aom`:
 ver `supabase/aom/001_torneo.sql` (incluye cómo armar la liga y capturar resultados).
 
+## /game-awards/ — Mis Game Awards 2026
+
+Página privada (sin enlaces desde el sitio, `noindex`). HTML/CSS/JS sueltos en
+`game-awards/`: portada, "alfombra roja" con los 29 juegos del año (cada uno con
+su escena animada: colores, adornos y partículas en `D` y `fx` de `goty.js`),
+reglas, boleta de 6 categorías y resultados que se destapan. Los votos se guardan
+en `localStorage` del navegador (`goty2026-boleta`) y se copian con "Copiar mi boleta".
+Los datos de cada juego están en el arreglo `G` al inicio de `goty.js`.
+
 ## /bodgar-31/ — Invitación de cumpleaños (Tepoz Open 31)
 
 Página privada (sin enlaces desde el sitio, `noindex`), igual que `/xv-azul/`.

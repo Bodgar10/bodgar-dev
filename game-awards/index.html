@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#120826">
+<title>Mis Game Awards 2026 · Bodgar</title>
+<meta name="description" content="Los 29 videojuegos que jugué en 2026, cada uno con su ficha, y la boleta para votar mis seis categorías.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mis Game Awards 2026">
+<meta property="og:description" content="29 juegos, 6 categorías y un solo ganador. Pasen a la alfombra roja.">
+<meta property="og:image" content="https://bodgar.dev/game-awards/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath d='M15 1 22 13H8Z M8 13 15 25H1Z M22 13 29 25H15Z' fill='%23E8B730'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="goty.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#inicio"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 1 22 13H8Z M8 13 15 25H1Z M22 13 29 25H15Z" fill="#E8B730"/></svg><span>Game Awards 2026 <small>by Bodgar Dev</small></span></a>
+<nav class="nav" aria-label="Secciones"><a href="#nominados">Nominados</a><a href="#reglas">Reglas</a><a href="#votar">Votar</a><a href="#resultados">Resultados</a></nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="sky"></div><div class="sun"></div>
+<div class="hstars" id="hstars" aria-hidden="true"></div>
+<div class="navi" aria-hidden="true"></div>
+<svg class="palm" style="left:-24px" viewBox="0 0 180 260" aria-hidden="true"><path d="M86 260 92 120 98 260Z M92 118C60 90 20 96 0 112 30 90 70 88 92 112 80 70 50 52 24 54 58 40 88 64 94 108 104 60 140 40 176 50 140 56 110 76 98 112 130 90 166 96 180 118 150 104 116 104 92 118Z"/></svg>
+<svg class="palm" style="right:-14px;width:150px;animation-delay:-2s" viewBox="0 0 180 260" aria-hidden="true"><path d="M86 260 92 120 98 260Z M92 118C60 90 20 96 0 112 30 90 70 88 92 112 80 70 50 52 24 54 58 40 88 64 94 108 104 60 140 40 176 50 140 56 110 76 98 112 130 90 166 96 180 118 150 104 116 104 92 118Z"/></svg>
+<div class="wrap hin">
+<div>
+<h1 id="htitle">Mis Game Awards 2026</h1>
+<p>Un año de mazmorras, persecuciones y atardeceres. Aquí está cada juego que jugué, cómo me hizo sentir y la boleta para elegir a los mejores.</p>
+<div class="stats"><div class="stat"><b>29</b><span>jugados</span></div><div class="stat"><b>23</b><span>en concurso</span></div><div class="stat"><b>6</b><span>categorías</span></div></div>
+<a class="cta" href="#nominados">Ver a los nominados</a><a class="cta alt" href="#votar">Ir a votar</a>
+</div>
+<svg class="tri" viewBox="0 0 200 174" aria-hidden="true"><g fill="#FFD25A" stroke="#B8860B" stroke-width="3"><path d="M100 4 148 87H52Z"/><path d="M52 87 100 170H4Z"/><path d="M148 87 196 170H100Z"/></g></svg>
+</div>
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+</section>
+
+<section class="carpet" id="nominados" aria-labelledby="ntitle">
+<div class="wrap"><h2 id="ntitle" style="font-size:clamp(30px,4.8vw,50px);margin-bottom:10px">La alfombra roja</h2>
+<p class="lead">Los 29 juegos del año, uno por uno, cada quien en su mundo. Usa las flechas, desliza o toca una miniatura.</p></div>
+<div class="stage" id="stage" tabindex="0" aria-roledescription="carrusel" aria-label="Nominados">
+<div class="scene" id="scene"></div>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+<div class="ctrl">
+<button class="cbtn" id="prev" aria-label="Juego anterior">◀</button>
+<span class="count" id="count">1 / 29</span>
+<button class="cbtn" id="next" aria-label="Juego siguiente">▶</button>
+<button class="cbtn" id="auto" aria-pressed="false">Ver en automático</button>
+</div>
+<div class="strip" id="strip" role="tablist" aria-label="Elegir juego"></div>
+</section>
+
+<section class="sec rules" id="reglas">
+<div class="wrap">
+<h2>Cómo vamos a votar</h2>
+<p class="lead">Mandan las emociones, no solo la calidad. Un juego entra a concurso si lo terminé o le metí más de 15 horas, y GTA VI es el último que cuenta para 2026: lo que empecé después juega en 2027.</p>
+<div class="steps">
+<div class="step"><b>1 · Repasa</b>Recorre la alfombra roja: cada ficha se escribió en caliente, justo al terminar el juego.</div>
+<div class="step"><b>2 · Ordena</b>En cada categoría toca los juegos en orden. El primero que toques es el número 1.</div>
+<div class="step"><b>3 · Ajusta</b>Sube, baja o quita juegos hasta que el orden se sienta justo. Se guarda solo en este navegador.</div>
+<div class="step"><b>4 · Revela</b>En resultados, destapa a los ganadores categoría por categoría.</div>
+</div>
+<div class="cats" id="catlist"></div>
+</div>
+</section>
+
+<section class="sec" id="votar">
+<div class="wrap">
+<h2>La boleta</h2>
+<p class="lead">Elige una categoría, toca los juegos en orden y arma tu ranking. Puedes votar con calma en varios días.</p>
+<div class="tabs" role="tablist" id="tabs" aria-label="Categorías"></div>
+<div class="board">
+<div class="panel"><h3 id="rkTitle">Tu ranking</h3><p class="hint" id="rkHint"></p><ol class="slots" id="slots"></ol>
+<div class="bar"><button class="btn" id="clear">Vaciar categoría</button><button class="btn pri" id="copy">Copiar mi boleta</button></div>
+<div class="save" id="save" aria-live="polite"></div></div>
+<div class="panel"><h3>Candidatos</h3><p class="hint">Toca un juego para ponerlo en el siguiente lugar libre.</p><div class="pool" id="pool"></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec res" id="resultados">
+<div class="wrap">
+<h2>Resultados</h2>
+<p class="lead">Cada categoría guarda a su ganador boca abajo. Destápalos uno por uno cuando estés listo.</p>
+<div class="rgrid" id="rgrid"></div>
+</div>
+</section>
+
+<footer class="foot"><div class="wrap"><span>Mis Game Awards 2026 · Bodgar Dev</span><span>Fichas escritas a lo largo del año, juego por juego.</span></div></footer>
+
+<script src="goty.js"></script>
+</body>
+</html>
