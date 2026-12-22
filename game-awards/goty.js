@@ -186,7 +186,7 @@ function show(i, dir) {
   sc.style.animation = "none"; void sc.offsetWidth; sc.style.animation = "";
   $("stage").style.cssText = cv(g) + `;--lt:${lum(g.c2) > .3 ? g.c2 : lum(g.c1) > .3 ? g.c1 : "#FFD25A"}`;
   $("info").innerHTML = `<div class="kick"><span>${plat(g.p)}</span><span>${g.h}</span><span>${g.st}</span><span class="${g.el ? "in" : ""}">${g.el ? "En concurso" : "Fuera de concurso"}</span></div>
-    <h3 class="big">${g.t}</h3>
+    <h3 class="big ${g.t.length>24?"long":g.t.length>14?"mid":""}">${g.t}</h3>
     <div class="feel"><small>Cómo me sentí</small><q>${g.em}</q></div>
     <ul class="notes">${g.n.map(x => `<li>${x}</li>`).join("")}</ul>`;
   $("count").textContent = `${idx + 1} / ${G.length}`;
