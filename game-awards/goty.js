@@ -270,11 +270,19 @@ $("copy").addEventListener("click", async () => {
   catch (e) { $("save").textContent = "Tu navegador no dejó copiar. Intenta de nuevo."; }
 });
 
-/* ---------- Resultados ---------- */
+/* ---------- Resultados: boleta final, guardada el 27 de diciembre de 2026 ---------- */
+const FINAL = {
+  global: ["gta6", "oot", "galaxy", "spider", "tlou1", "oni", "gow", "astro", "pragmata", "ff7r"],
+  ps5: ["gta6", "spider", "tlou1", "gow", "astro", "aom", "sekiro", "doom", "swzc", "kcd2"],
+  sw2: ["oot", "galaxy", "oni", "pragmata", "pop", "ff7r", "splat", "tennis", "balatro", "acs"],
+  historia: ["spider", "tlou1", "oot", "gow", "gta6"],
+  rejugar: ["oot", "oni", "pragmata", "sekiro", "astro"],
+  sorpresa: ["oot", "balatro", "pragmata", "doom", "aom"]
+};
 const opened = {};
 function results() {
   $("rgrid").innerHTML = C.map(c => {
-    const v = votes[c.id], w = byId[v[0]];
+    const v = FINAL[c.id], w = byId[v[0]];
     if (!w) return `<div class="rc"><h3>${c.t}</h3><p class="none">Todavía sin votos en esta categoría.</p></div>`;
     const o = opened[c.id];
     return `<div class="rc" id="rc-${c.id}"><h3>${c.t}</h3><div class="win"><div class="flip ${o ? "open" : ""}"><div class="face back"><span>¿Quién gana?</span></div><div class="face front" style="${cv(w)}"><div><small>Ganador</small><b>${w.t}</b></div></div></div></div><ol class="rl ${o ? "" : "hide"}">${v.slice(1).map((k, i) => `<li><span class="n">${i + 2}</span>${byId[k].t}</li>`).join("")}</ol>${o ? "" : `<button class="rev" data-c="${c.id}">Revelar ganador</button>`}</div>`;
@@ -283,7 +291,7 @@ function results() {
 $("rgrid").addEventListener("click", e => {
   const b = e.target.closest(".rev"); if (!b) return;
   const id = b.dataset.c; opened[id] = 1; results();
-  const card = $("rc-" + id), g = byId[votes[id][0]], cols = [g.c1, g.c2, "#FFD25A", "#FF2E88"];
+  const card = $("rc-" + id), g = byId[FINAL[id][0]], cols = [g.c1, g.c2, "#FFD25A", "#FF2E88"];
   for (let i = 0; i < 50; i++) {
     const s = document.createElement("span");
     s.className = "conf";
