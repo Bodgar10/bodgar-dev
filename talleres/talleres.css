@@ -31,9 +31,17 @@ section>.texto{margin-top:16px;font-size:1.05em}
 @container (max-width:420px){.demo__cab{padding:16px 16px 12px}.demo__cab h2{font-size:1.02rem}.demo__cab p{font-size:13px}}
 .demo__otra{flex:none;min-height:44px;margin:-8px -8px 0 0;padding:8px;border:0;background:none;color:inherit;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .demo__proy,.demo__docs{display:none}
-.demo__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 12px;padding:4px;background:#dfe6e0;border-radius:4px}
-.demo__tabs button{min-height:44px;padding:8px 4px;border:0;border-radius:3px;background:none;color:var(--noche);font:600 15px/1.2 Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.demo__tabs button:hover{background:rgb(255 255 255/.6)}.demo__tabs [aria-selected=true],.demo__tabs [aria-selected=true]:hover{background:var(--noche);color:var(--blanco)}
+.demo__elige{padding:0 16px 8px;font-size:14px}
+.demo__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 12px}
+.demo__tabs button{position:relative;display:grid;gap:5px;align-content:start;min-height:78px;padding:10px;border:1px solid rgb(29 50 44/.3);border-radius:5px;background:#fff;color:var(--noche);font:600 14px/1.2 Archivo,sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.demo__tabs svg{width:20px;height:20px;fill:none;stroke:#398666;stroke-width:2}
+.demo__tabs button:hover{border-color:var(--noche);background:#eef1ec}
+.demo__tabs [aria-selected=true],.demo__tabs [aria-selected=true]:hover{background:var(--noche);border-color:var(--noche);color:var(--blanco)}.demo__tabs [aria-selected=true] svg{stroke:var(--salvia)}
+/* Triángulo que une el chat elegido con la conversación. */
+.demo__tabs [aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--noche)}
+.demo__tabs .nuevo::before{content:"";position:absolute;top:10px;right:10px;width:10px;height:10px;border-radius:50%;background:var(--sol);animation:aviso 1.8s ease-out infinite}
+@keyframes aviso{from{box-shadow:0 0 0 0 rgb(200 117 81/.55)}70%,to{box-shadow:0 0 0 9px rgb(200 117 81/0)}}
+.otro{align-self:start;min-height:44px;padding:8px 0;border:0;background:none;color:#96492a;font:700 15px/1.3 Archivo,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;animation:sube .4s .25s both}
 .demo__chats{display:grid;padding:16px 16px 6px}
 .demo__chats>div{display:flex;flex-direction:column;gap:12px;min-height:452px}
 .demo__pie{padding:12px 20px;border-top:1px solid rgb(29 50 44/.15);font-weight:700}
@@ -51,14 +59,17 @@ section>.texto{margin-top:16px;font-size:1.05em}
 .sale strong{display:block;margin-top:10px;color:#24593f}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @container (min-width:560px){
- .demo__cuerpo{display:grid;grid-template-columns:178px minmax(0,1fr);border-top:1px solid rgb(29 50 44/.15)}
+ .demo__cuerpo{display:grid;grid-template-columns:196px minmax(0,1fr);border-top:1px solid rgb(29 50 44/.15)}
  .demo__lado{background:#e6ebe4;padding:16px 12px}
  .demo__proy,.demo__docs{display:block;font-size:14px}.demo__proy{padding:0 8px}.demo__proy b,.demo__docs b{display:block;font-size:15px}
  .demo__docs{margin:14px 0;padding:10px 12px;background:#fff;border-radius:4px}
  .demo__docs span{display:block;padding:2px 0 2px 14px;position:relative}.demo__docs span::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:rgb(29 50 44/.2);transition:background .3s}
  .demo__docs .leido::before{background:#398666}
- .demo__tabs{grid-template-columns:minmax(0,1fr);margin:0;padding:0;background:none}.demo__tabs button{text-align:left;padding:10px 12px}
- .demo__chats{padding:18px 20px 10px}.demo__chats>div{min-height:400px}
+ .demo__elige{padding:0 8px 8px}
+ .demo__tabs{grid-template-columns:minmax(0,1fr);margin:0}.demo__tabs button{grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;align-content:center;min-height:52px;padding:8px 24px 8px 10px}
+ .demo__tabs .nuevo::before{top:50%;margin-top:-5px;right:9px}
+ .demo__tabs [aria-selected=true]::after{left:auto;right:-8px;bottom:auto;top:50%;margin:-8px 0 0;border:8px solid transparent;border-right:0;border-left-color:var(--noche)}
+ .demo__chats{padding:18px 20px 10px}.demo__chats>div{min-height:420px}
 }
 
 /* Tarjetas: cerradas muestran solo el beneficio; el ejemplo sale al tocarlas. */

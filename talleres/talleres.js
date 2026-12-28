@@ -39,15 +39,21 @@
       responde(c.si); var l = lectura(p, "Preparando"); espera(c, 1000, function () {
         l.remove(); var r = crea("div", "sale"); r.appendChild(crea("b", "", c.titulo)); if (c.texto) r.appendChild(crea("p", "", c.texto));
         if (c.lista) { var u = crea("ul"); c.lista.forEach(function (x) { u.appendChild(crea("li", "", x)); }); r.appendChild(u); }
-        r.appendChild(crea("strong", "", c.nota)); p.appendChild(r);
+        r.appendChild(crea("strong", "", c.nota)); p.appendChild(r); sigue(k, p);
       });
     });
     if (!solo) { var n = crea("button", "", "Todavía no"); n.type = "button"; q.appendChild(n); n.addEventListener("click", function () { responde("Todavía no"); espera(c, 400, function () { espera(c, habla(p, "De acuerdo. No preparo nada hasta que me lo pidas."), function () { pregunta(k, true); }); }); }); }
     p.appendChild(q);
   }
+  function sigue(k, p) { // al terminar un chat, invita a uno que no se haya abierto
+    var t = tabs.filter(function (t) { return !chats[t.id.slice(2)].vuelta; })[0]; if (!t) return;
+    var b = crea("button", "otro", "Ahora prueba el chat «" + t.textContent.trim() + "»"); b.type = "button"; p.appendChild(b);
+    b.addEventListener("click", function () { b.remove(); abre(t.id.slice(2), true); });
+  }
   function abre(k, foco) {
-    activo = k; tabs.forEach(function (t) { var si = t.id === "t-" + k; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; if (si && foco) t.focus(); $("#c-" + t.id.slice(2)).hidden = !si; });
+    activo = k; tabs.forEach(function (t) { var si = t.id === "t-" + k; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; if (si && foco) t.focus({ preventScroll: true }); $("#c-" + t.id.slice(2)).hidden = !si; });
     if (!chats[k].vuelta) inicia(k); else documentos();
+    tabs.forEach(function (t) { t.classList.toggle("nuevo", !chats[t.id.slice(2)].vuelta); });
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { abre(t.id.slice(2)); });
