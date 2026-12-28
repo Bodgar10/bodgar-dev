@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/hub/hub.css?v=5">
-<link rel="stylesheet" href="/talleres/talleres.css?v=5">
+<link rel="stylesheet" href="/assets/hub/hub.css?v=6">
+<link rel="stylesheet" href="/talleres/talleres.css?v=6">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
 </header>
 <main>
   <section class="portada noche" data-s="portada" data-barra="noche">
-    <div>
+    <div class="intro">
       <h1>Inteligencia artificial aplicada a <em>negocios reales</em></h1>
       <p class="texto">Taller en vivo con Bodgar Espinosa, ingeniero de software que construye plataformas para clínicas y negocios de servicios en México. Trabajas con un caso tuyo y sales con un proyecto armado y un agente a cargo de una tarea real. No necesitas programar.</p>
       <!-- EDICION -->
@@ -43,11 +43,25 @@
       <p class="texto" data-desde="2027-01-23T13:00:00-06:00" hidden><b>Próximamente, nuevas fechas.</b></p>
       <div class="acciones"><a class="boton" href="#registro">Apartar mi lugar</a><a class="liga" href="#horario">Ver el programa</a></div>
     </div>
-    <div class="mesa" id="mesa">
-      <p>Simulación con datos de ejemplo. Escoge un encargo:</p>
-      <div class="pides"><button type="button" aria-pressed="true">Revisa mis ventas</button><button type="button" aria-pressed="false">Dale seguimiento a mis clientes</button><button type="button" aria-pressed="false">Organiza a mi equipo</button></div>
-      <ul class="lineas"></ul>
-      <div class="entrega" aria-live="polite"><b>La IA prepara. Tú revisas. Tú decides.</b></div>
+    <div class="demo" id="demo">
+      <div class="demo__cab"><div><h2>Simula cómo trabajarías con IA</h2><p>Proyecto: Mi negocio. Datos de ejemplo.</p></div><button type="button" class="demo__otra">Reiniciar</button></div>
+      <div class="demo__cuerpo">
+        <div class="demo__lado">
+          <p class="demo__proy"><b>Mi negocio</b>3 conversaciones, un mismo contexto</p>
+          <p class="demo__docs"><b>Documentos</b><span data-doc="perfil">Perfil</span><span data-doc="ventas">Ventas</span><span data-doc="reglas">Reglas</span></p>
+          <div class="demo__tabs" role="tablist" aria-label="Conversaciones del proyecto">
+            <button type="button" role="tab" id="t-ventas" aria-controls="c-ventas" aria-selected="false" tabindex="-1">Ventas</button>
+            <button type="button" role="tab" id="t-clientes" aria-controls="c-clientes" aria-selected="true">Seguimiento</button>
+            <button type="button" role="tab" id="t-contenido" aria-controls="c-contenido" aria-selected="false" tabindex="-1">Contenido</button>
+          </div>
+        </div>
+        <div class="demo__chats">
+          <div role="tabpanel" id="c-ventas" aria-labelledby="t-ventas" hidden></div>
+          <div role="tabpanel" id="c-clientes" aria-labelledby="t-clientes"></div>
+          <div role="tabpanel" id="c-contenido" aria-labelledby="t-contenido" hidden></div>
+        </div>
+      </div>
+      <p class="demo__pie">La IA prepara. Tú revisas y decides.</p>
     </div>
   </section>
 
@@ -247,7 +261,7 @@
 </main>
 <footer class="pie"><span>© 2026 Bodgar Espinosa, Ciudad de México</span><a href="/">Inicio</a><a href="/plataformas/">Plataformas</a><a href="/privacidad/">Aviso de privacidad</a></footer>
 <script src="/assets/t.js" defer></script>
-<script src="/assets/hub/hub.js?v=5" defer></script>
-<script src="/talleres/talleres.js?v=5" defer></script>
+<script src="/assets/hub/hub.js?v=6" defer></script>
+<script src="/talleres/talleres.js?v=6" defer></script>
 </body>
 </html>
