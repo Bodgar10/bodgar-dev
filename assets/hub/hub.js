@@ -12,13 +12,13 @@
   function pinta() {
     var c = "azul";
     zonas.forEach(function (z) { if (z.getBoundingClientRect().top <= 40) c = z.dataset.barra; });
-    ["azul", "claro", "sol", "noche"].forEach(function (k) { barra.classList.toggle(k, k === c); });
+    ["azul", "claro", "sol", "noche", "salvia"].forEach(function (k) { barra.classList.toggle(k, k === c); });
   }
   addEventListener("scroll", pinta, { passive: true }); pinta();
 
   // Las imágenes se destapan por celdas, desde una esquina, al entrar en pantalla.
   if (quieto || !("IntersectionObserver" in window)) return;
-  document.querySelectorAll(".obra figure,.quien figure,.maestro figure").forEach(function (f) {
+  document.querySelectorAll(".obra figure,.quien figure,.maestro figure,.sistemas figure").forEach(function (f) {
     var c = document.createElement("canvas"), g = c.getContext("2d"), n = 16, m;
     c.className = "mosaico"; f.appendChild(c);
     var color = f.dataset.color || "#ffffff", W, H;

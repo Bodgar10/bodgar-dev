@@ -16,7 +16,7 @@ section>.texto{margin-top:22px;font-size:1.12em}
 .noche{background:var(--noche);color:var(--blanco)}
 
 .portada{padding-top:clamp(110px,15vh,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:100svh}
-.portada h1{font-size:clamp(2.5rem,5.5vw,5.7rem);line-height:.97;letter-spacing:-.04em;animation:abre 1.3s cubic-bezier(.2,.75,.15,1) both}
+.portada h1{font-size:clamp(2.15rem,4.5vw,4.9rem);line-height:.97;letter-spacing:-.04em;animation:abre 1.3s cubic-bezier(.2,.75,.15,1) both}
 @keyframes abre{from{font-stretch:88%;font-weight:400;opacity:.2}}
 .portada .texto{margin-top:26px;font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.45}
 .ficha{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:32px}
@@ -71,6 +71,14 @@ section>.texto{margin-top:22px;font-size:1.12em}
 .maestro{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
 .maestro figure{position:relative;overflow:hidden;max-width:440px}
 .maestro .texto{margin-top:22px}.maestro p+p{margin-top:1em}
+.salvia{background:var(--salvia)}.barra.salvia{background:var(--salvia);color:var(--noche)}
+.practica>h3{margin-top:clamp(56px,9vh,100px)}
+.usos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,110px);margin-top:20px;border-bottom:1px solid var(--linea)}
+.usos div{padding:24px 0 28px;border-top:1px solid var(--linea)}
+.usos dt{font-weight:700;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.015em;line-height:1.2}.usos dd{margin-top:8px;max-width:34em}
+.sistemas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:44px}
+.sistemas a{text-decoration:none}.sistemas figure{position:relative;overflow:hidden}.sistemas img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.sistemas h3{margin-top:18px;font-stretch:88%;transition:font-stretch .35s cubic-bezier(.2,.75,.15,1)}.sistemas a:hover h3{font-stretch:114%;text-decoration:underline}.sistemas p{color:var(--salvia);margin-top:4px}
 canvas.mosaico{position:absolute;inset:0;width:100%;height:100%}
 
 .fecha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp(24px,5vw,80px);align-items:center;padding:34px 0;border-top:1px solid var(--linea)}
@@ -96,6 +104,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .dudas{margin-top:36px;border-bottom:1px solid var(--linea);max-width:60em}
 .dudas details{border-top:1px solid var(--linea)}.dudas summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:1.15rem}.dudas p{padding:0 0 22px;max-width:40em}
 @media(max-width:900px){
+ .usos,.sistemas{grid-template-columns:minmax(0,1fr)}
  .portada,.horario,.dos,.maestro,.registro{grid-template-columns:minmax(0,1fr)}
  .temas .dentro{grid-template-columns:minmax(0,1fr)}
  .fecha{grid-template-columns:auto minmax(0,1fr)}.fecha>.boton,.fecha>.liga{grid-column:1/-1;justify-self:start}
