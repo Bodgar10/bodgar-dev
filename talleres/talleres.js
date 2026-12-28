@@ -17,15 +17,15 @@
   function corre(n) {
     var yo = ++turno, e = encargos[n];
     botones.forEach(function (b, i) { b.setAttribute("aria-pressed", i === n); });
-    lineas.textContent = ""; entrega.textContent = ""; entrega.classList.remove("lista"); entrega.appendChild(texto("b", "Trabajando en tu encargo"));
+    lineas.textContent = ""; entrega.textContent = ""; entrega.classList.remove("lista", "ok"); entrega.appendChild(texto("b", "Trabajando en tu encargo"));
     var filas = e.a.map(function (x) {
       var li = document.createElement("li"), c = document.createElement("div"); c.className = "celdas"; for (var i = 0; i < 24; i++) c.appendChild(document.createElement("i"));
       li.appendChild(texto("b", x[0])); var s = texto("span", "En espera"); li.appendChild(s); li.appendChild(texto("span", x[1])); li.appendChild(c); lineas.appendChild(li); return { li: li, s: s, c: c.children, fin: x[2] };
     });
     function acaba() {
       entrega.textContent = ""; entrega.classList.add("lista"); entrega.appendChild(texto("b", e.r)); entrega.appendChild(texto("p", e.d));
-      var b = texto("button", e.b); b.type = "button"; b.className = "boton oscuro"; entrega.appendChild(b);
-      b.addEventListener("click", function () { entrega.classList.remove("lista"); entrega.textContent = ""; entrega.appendChild(texto("b", e.f)); entrega.appendChild(texto("p", "La IA preparó. Tú decidiste.")); });
+      var b = texto("button", e.b); b.type = "button"; b.className = "boton"; entrega.appendChild(b);
+      b.addEventListener("click", function () { entrega.classList.remove("lista"); entrega.classList.add("ok"); entrega.textContent = ""; entrega.appendChild(texto("b", e.f)); entrega.appendChild(texto("p", "La IA preparó. Tú decidiste.")); });
     }
     function avanza(t) { // t en ms desde el inicio
       var todos = true;
