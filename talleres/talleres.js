@@ -73,16 +73,42 @@
   }
   addEventListener("scroll", reloj, { passive: true }); reloj();
 
-  // ── Registro ── arma el mensaje y abre WhatsApp. No guarda ni manda nada más.
+  // Las palomitas se dibujan al llegar.
+  if (!quieto && "IntersectionObserver" in window) $$(".lista").forEach(function (l) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { l.classList.add("visto"); o.disconnect(); } }, { threshold: .3 }).observe(l); });
+
+  // ── Registro ── un solo formulario. Vive en #casa; los botones [data-cta] lo
+  // mudan al panel, así que lo contestado no se pierde. Sin JS, los botones bajan a #registro.
   var EDICION = "sábado 23 de enero de 2027", CIERRA = Date.parse("2027-01-23T13:00:00-06:00");
-  $("#forma").addEventListener("submit", function (ev) {
+  var forma = $("#forma"), panel = $("#panel"), origen = "formulario";
+  function mide(e) { if (window.bdTrack) window.bdTrack("clic", "registro:" + e + ":" + origen); }
+  if (panel.showModal) {
+    $$("[data-cta]").forEach(function (b) {
+      b.setAttribute("aria-haspopup", "dialog");
+      b.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault(); origen = b.dataset.cta; $("#visita").appendChild(forma); panel.showModal(); panel.scrollTop = 0; document.documentElement.style.overflow = "hidden"; mide("abre");
+      });
+    });
+    panel.addEventListener("close", function () { $("#casa").appendChild(forma); document.documentElement.style.overflow = ""; origen = "formulario"; }); // el navegador devuelve el foco al botón
+    $(".panel__x").addEventListener("click", function () { panel.close(); });
+    panel.addEventListener("click", function (e) { if (e.target === panel) panel.close(); });
+  }
+  // Quien llega del formulario de Meta (?de=meta) ya contestó: solo se le pide el nombre.
+  if (new URLSearchParams(location.search).get("de") === "meta") $$(".pre").forEach(function (f) { f.hidden = true; });
+  // Las respuestas quedan solo en esta pestaña, por si el celular la recarga al volver de WhatsApp.
+  try {
+    var antes = JSON.parse(sessionStorage.getItem("taller") || "{}");
+    if (antes.nombre) forma.nombre.value = antes.nombre;
+    ["ocupacion", "uso", "objetivo"].forEach(function (k) { $$("input[name=" + k + "]", forma).forEach(function (r) { if (r.value === antes[k]) r.checked = true; }); });
+    forma.addEventListener("input", function () { var o = {}; new FormData(forma).forEach(function (v, k) { o[k] = v; }); sessionStorage.setItem("taller", JSON.stringify(o)); });
+  } catch (e) {}
+  forma.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var f = ev.target, n = f.nombre.value.trim(); $("#error").hidden = !!n; if (!n) { f.nombre.focus(); return; }
-    var v = function (k) { var e = $("input[name=" + k + "]:checked", f); return e && e.value; };
-    var l = ["Hola Bodgar, soy " + n + ".", Date.now() < CIERRA ? "Quiero apartar mi lugar en el taller de IA del " + EDICION + "." : "Quiero que me avises de la próxima fecha del taller de IA."];
-    if (v("ocupacion")) l.push("A qué me dedico: " + v("ocupacion"));
-    if (v("uso")) l.push("Uso de IA: " + v("uso"));
-    if (v("interes")) l.push("Me interesa: " + v("interes"));
-    var a = $("#ligawa"); a.href = "https://wa.me/525527149106?text=" + encodeURIComponent(l.join("\n")); $("#listo").hidden = false; a.click();
+    var n = forma.nombre.value.trim(); $("#error").hidden = !!n; if (!n) { forma.nombre.focus(); return; }
+    var d = new FormData(forma), l = ["Hola Bodgar, soy " + n + ".", Date.now() < CIERRA ? "Quiero reservar mi lugar en el taller de IA del " + EDICION + "." : "Quiero que me avises de la próxima fecha del taller de IA."];
+    if (d.get("ocupacion")) l.push("A qué me dedico: " + d.get("ocupacion"));
+    if (d.get("uso")) l.push("Uso de IA: " + d.get("uso"));
+    if (d.get("objetivo")) l.push("Mi objetivo: " + d.get("objetivo"));
+    var a = $("#ligawa"); a.href = "https://wa.me/525527149106?text=" + encodeURIComponent(l.join("\n")); $("#listo").hidden = false; mide("whatsapp"); a.click();
   });
 })();
