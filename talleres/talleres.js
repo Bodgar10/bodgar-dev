@@ -6,15 +6,15 @@
   // ── La demo ── Tres chats con respuestas escritas de antemano. Sin IA en vivo:
   // nada se envía ni sale de la página. Cada chat guarda su avance en su propio panel.
   var chats = {
-    conoce: { docs: ["procesos", "equipo", "finanzas", "objetivos"], pide: "Quiero que entiendas cómo funciona mi negocio antes de trabajar juntos.", lee: "Consultó procesos, equipo, finanzas y objetivos",
-      dice: "Ya revisé tus servicios, precios, procesos, objetivos y equipo. Me falta saber cómo se asignan las tareas y qué problemas se repiten.", si: "Hazme las preguntas necesarias",
-      titulo: "5 preguntas para completar tu ficha", lista: ["¿Quién asigna las tareas y dónde queda escrito?", "¿Qué problema se repite cada semana?", "¿Qué decisiones solo puedes tomar tú?", "¿Qué herramientas pagan y casi no usan?", "¿Qué quieres lograr en tres meses?"], nota: "Con tus respuestas se completa la ficha." },
-    analiza: { docs: ["procesos", "equipo", "indicadores"], pide: "Trabajamos muchas horas, pero siento que no estamos avanzando. ¿Puedes ayudarme?", lee: "Consultó procesos, equipo e indicadores",
-      dice: "Detecté tres posibles cuellos de botella: tareas duplicadas, herramientas con poca adopción y decisiones concentradas en una persona.", si: "Profundiza y dame prioridades",
-      titulo: "Diagnóstico preliminar", lista: ["Mejorar la adopción de herramientas.", "Documentar y delegar tareas.", "Medir cada proyecto antes de iniciar otro."], nota: "Pendiente de tu revisión." },
-    organiza: { docs: ["procesos", "equipo", "objetivos"], pide: "Con base en el análisis, organiza mi próxima semana.", lee: "Consultó el análisis, equipo y objetivos",
-      dice: "Puedo convertir las prioridades en un plan, proponer responsables e identificar qué tareas se pueden delegar a un agente.", si: "Sí, prepara el plan",
-      titulo: "Plan de la semana", dias: true, lista: ["Lunes: revisar qué herramientas sí se usan.", "Martes: documentar las tareas repetidas.", "Miércoles: asignar responsables.", "Viernes: revisar indicadores."], nota: "Es una propuesta. Nada se asigna sin tu aprobación." }
+    conoce: { docs: ["procesos", "equipo", "finanzas", "objetivos"], pide: "Quiero que entiendas cómo funciona mi negocio.", lee: "Consultó procesos, equipo, finanzas y objetivos",
+      dice: "Revisé los documentos de ejemplo. Me faltan datos sobre tareas, responsables y dificultades que se repiten.", si: "Hazme las preguntas necesarias",
+      titulo: "Ficha de contexto: 5 preguntas", lista: ["¿Quién asigna las tareas y dónde queda escrito?", "¿Qué problema se repite cada semana?", "¿Qué decisiones solo puedes tomar tú?", "¿Qué herramientas pagan y casi no usan?", "¿Qué quieres lograr en tres meses?"], nota: "Lista para completar y guardar." },
+    analiza: { docs: ["procesos", "equipo", "indicadores"], pide: "Trabajamos muchas horas, pero no avanzamos. ¿Por qué?", lee: "Consultó procesos, equipo e indicadores",
+      dice: "Detecté tres posibles cuellos de botella: tareas duplicadas, herramientas poco utilizadas y decisiones concentradas en una persona.", si: "Profundiza y dame prioridades",
+      titulo: "Diagnóstico inicial", lista: ["Contar qué herramientas se usaron esta semana.", "Documentar y delegar una tarea repetida.", "Medir cada proyecto antes de iniciar otro."], nota: "Pendiente de tu revisión." },
+    organiza: { docs: ["procesos", "equipo", "objetivos"], pide: "Con base en el diagnóstico, organiza mi próxima semana.", lee: "Consultó el diagnóstico, equipo y objetivos",
+      dice: "Puedo proponer prioridades y responsables, y actualizar el plan de trabajo cuando lo apruebes.", si: "Sí, prepara el plan",
+      titulo: "Plan semanal, borrador", dias: true, lista: ["Lunes: revisar qué herramientas sí se usan.", "Martes: documentar las tareas repetidas.", "Miércoles: asignar responsables.", "Viernes: revisar indicadores."], nota: "El documento no cambia hasta que lo apruebes.", aprueba: "Aprobar y actualizar el documento", hecho: "Plan semanal actualizado. Es una simulación: no se tocó ningún archivo." }
   };
   var tabs = $$(".demo__tabs button"), activo = "analiza";
   function crea(tag, cl, t) { var e = document.createElement(tag); if (cl) e.className = cl; if (t) e.textContent = t; return e; }
@@ -39,7 +39,10 @@
       responde(c.si); var l = lectura(p, "Preparando"); espera(c, 1000, function () {
         l.remove(); var r = crea("div", "sale"); r.appendChild(crea("b", "", c.titulo)); if (c.texto) r.appendChild(crea("p", "", c.texto));
         if (c.lista) { var u = crea(c.dias ? "ul" : "ol"); c.lista.forEach(function (x) { u.appendChild(crea("li", "", x)); }); r.appendChild(u); }
-        r.appendChild(crea("strong", "", c.nota)); p.appendChild(r); sigue(k, p);
+        var n = crea("strong", "", c.nota); r.appendChild(n); p.appendChild(r);
+        if (!c.aprueba) return sigue(k, p);
+        var b = crea("button", "aprueba", c.aprueba); b.type = "button"; r.appendChild(b);
+        b.addEventListener("click", function () { b.remove(); r.classList.add("ok"); r.firstChild.textContent = "Plan semanal"; n.textContent = c.hecho; n.tabIndex = -1; n.focus({ preventScroll: true }); sigue(k, p); });
       });
     });
     if (!solo) { var n = crea("button", "", "Todavía no"); n.type = "button"; q.appendChild(n); n.addEventListener("click", function () { responde("Todavía no"); espera(c, 400, function () { espera(c, habla(p, "De acuerdo. No preparo nada hasta que me lo pidas."), function () { pregunta(k, true); }); }); }); }
