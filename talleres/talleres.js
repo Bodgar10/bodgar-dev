@@ -6,17 +6,17 @@
   // ── La demo ── Tres chats con respuestas escritas de antemano. Sin IA en vivo:
   // nada se envía ni sale de la página. Cada chat guarda su avance en su propio panel.
   var chats = {
-    ventas: { docs: ["ventas", "reglas"], pide: "Revisa mis ventas de este mes.", lee: "Consultó ventas y reglas",
-      dice: "Las ventas aumentaron 12%, pero los miércoles hay menor ocupación. ¿Quieres que analice las causas?", si: "Sí, analízalas",
-      titulo: "Análisis preparado", texto: "Los miércoles de 4 a 7 de la tarde quedan 6 horarios libres.", lista: ["Ofrecerlos primero a los 8 clientes pendientes.", "Revisar en dos semanas si subió la ocupación."], nota: "Es una propuesta. No se ha cambiado nada en tu agenda." },
-    clientes: { docs: ["perfil", "reglas"], pide: "¿Hay clientes interesados a los que no les he respondido?", lee: "Consultó perfil y reglas",
-      dice: "Encontré 8 clientes pendientes. Tres pidieron una cotización hace más de cinco días. ¿Quieres que prepare mensajes personalizados?", si: "Sí, prepara los mensajes",
-      titulo: "Borrador preparado", texto: "Hola, Mariana. Quería retomar la cotización que te compartí el lunes. ¿Hay alguna duda en la que pueda ayudarte?", nota: "8 borradores listos. No se ha enviado ninguno." },
-    contenido: { docs: ["perfil", "reglas"], pide: "Prepara mis publicaciones de la semana.", lee: "Consultó perfil y reglas",
-      dice: "Según tus reglas, propongo dos reels y dos publicaciones. ¿Quieres que prepare los borradores?", si: "Sí, crea los borradores",
-      titulo: "Agenda para tu revisión", lista: ["Lunes, reel: qué revisar antes de cotizar.", "Miércoles, publicación: tres dudas frecuentes.", "Jueves, reel: así trabajamos.", "Viernes, publicación: horarios disponibles."], nota: "4 borradores listos. No se ha publicado ninguno." }
+    conoce: { docs: ["procesos", "equipo", "finanzas", "objetivos"], pide: "Quiero que entiendas cómo funciona mi negocio antes de trabajar juntos.", lee: "Consultó procesos, equipo, finanzas y objetivos",
+      dice: "Ya revisé tus servicios, precios, procesos, objetivos y equipo. Me falta saber cómo se asignan las tareas y qué problemas se repiten.", si: "Hazme las preguntas necesarias",
+      titulo: "5 preguntas para completar tu ficha", lista: ["¿Quién asigna las tareas y dónde queda escrito?", "¿Qué problema se repite cada semana?", "¿Qué decisiones solo puedes tomar tú?", "¿Qué herramientas pagan y casi no usan?", "¿Qué quieres lograr en tres meses?"], nota: "Con tus respuestas se completa la ficha." },
+    analiza: { docs: ["procesos", "equipo", "indicadores"], pide: "Trabajamos muchas horas, pero siento que no estamos avanzando. ¿Puedes ayudarme?", lee: "Consultó procesos, equipo e indicadores",
+      dice: "Detecté tres posibles cuellos de botella: tareas duplicadas, herramientas con poca adopción y decisiones concentradas en una persona.", si: "Profundiza y dame prioridades",
+      titulo: "Diagnóstico preliminar", lista: ["Mejorar la adopción de herramientas.", "Documentar y delegar tareas.", "Medir cada proyecto antes de iniciar otro."], nota: "Pendiente de tu revisión." },
+    organiza: { docs: ["procesos", "equipo", "objetivos"], pide: "Con base en el análisis, organiza mi próxima semana.", lee: "Consultó el análisis, equipo y objetivos",
+      dice: "Puedo convertir las prioridades en un plan, proponer responsables e identificar qué tareas se pueden delegar a un agente.", si: "Sí, prepara el plan",
+      titulo: "Plan de la semana", dias: true, lista: ["Lunes: revisar qué herramientas sí se usan.", "Martes: documentar las tareas repetidas.", "Miércoles: asignar responsables.", "Viernes: revisar indicadores."], nota: "Es una propuesta. Nada se asigna sin tu aprobación." }
   };
-  var tabs = $$(".demo__tabs button"), activo = "clientes";
+  var tabs = $$(".demo__tabs button"), activo = "analiza";
   function crea(tag, cl, t) { var e = document.createElement(tag); if (cl) e.className = cl; if (t) e.textContent = t; return e; }
   function habla(p, t) { // el texto entra completo (lector de pantalla) y aparece palabra por palabra
     var e = crea("p", "ia"); t.split(" ").forEach(function (w, i) { var s = crea("span", "", w + " "); s.style.animationDelay = i * 45 + "ms"; e.appendChild(s); }); p.appendChild(e); return quieto ? 0 : t.split(" ").length * 45 + 250;
@@ -38,7 +38,7 @@
     s.addEventListener("click", function () {
       responde(c.si); var l = lectura(p, "Preparando"); espera(c, 1000, function () {
         l.remove(); var r = crea("div", "sale"); r.appendChild(crea("b", "", c.titulo)); if (c.texto) r.appendChild(crea("p", "", c.texto));
-        if (c.lista) { var u = crea("ul"); c.lista.forEach(function (x) { u.appendChild(crea("li", "", x)); }); r.appendChild(u); }
+        if (c.lista) { var u = crea(c.dias ? "ul" : "ol"); c.lista.forEach(function (x) { u.appendChild(crea("li", "", x)); }); r.appendChild(u); }
         r.appendChild(crea("strong", "", c.nota)); p.appendChild(r); sigue(k, p);
       });
     });
@@ -46,7 +46,7 @@
     p.appendChild(q);
   }
   function sigue(k, p) { // al terminar un chat, invita a uno que no se haya abierto
-    var t = tabs.filter(function (t) { return !chats[t.id.slice(2)].vuelta; })[0]; if (!t) return;
+    var i = tabs.findIndex(function (t) { return t.id === "t-" + k; }), t = [tabs[(i + 1) % 3], tabs[(i + 2) % 3]].filter(function (t) { return !chats[t.id.slice(2)].vuelta; })[0]; if (!t) return;
     var b = crea("button", "otro", "Ahora prueba el chat «" + t.textContent.trim() + "»"); b.type = "button"; p.appendChild(b);
     b.addEventListener("click", function () { b.remove(); abre(t.id.slice(2), true); });
   }

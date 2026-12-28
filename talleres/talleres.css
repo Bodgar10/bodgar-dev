@@ -56,6 +56,7 @@ section>.texto{margin-top:16px;font-size:1.05em}
 .pregunta .si{flex:1 1 12em;background:#347b5e;border-color:#347b5e;color:#fff;font-weight:700}.pregunta .si:hover{background:#2a664d}.pregunta button:not(.si):hover{background:#eef1ec}
 .sale{padding:14px 16px;background:#e3ece5;border-radius:4px;animation:sube .4s both}
 .sale b{display:block;margin-bottom:4px}.sale li{padding:5px 0}.sale li+li{border-top:1px solid rgb(29 50 44/.14)}
+.sale ol{counter-reset:n}.sale ol li{counter-increment:n;position:relative;padding-left:24px}.sale ol li::before{content:counter(n);position:absolute;left:0;font-weight:700;color:#2c6a50}
 .sale strong{display:block;margin-top:10px;color:#24593f}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 @container (min-width:560px){
@@ -69,7 +70,7 @@ section>.texto{margin-top:16px;font-size:1.05em}
  .demo__tabs{grid-template-columns:minmax(0,1fr);margin:0}.demo__tabs button{grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;align-content:center;min-height:52px;padding:8px 24px 8px 10px}
  .demo__tabs .nuevo::before{top:50%;margin-top:-5px;right:9px}
  .demo__tabs [aria-selected=true]::after{left:auto;right:-8px;bottom:auto;top:50%;margin:-8px 0 0;border:8px solid transparent;border-right:0;border-left-color:var(--noche)}
- .demo__chats{padding:18px 20px 10px}.demo__chats>div{min-height:420px}
+ .demo__chats{padding:18px 20px 10px}.demo__chats>div{min-height:452px}
 }
 
 /* Tarjetas: cerradas muestran solo el beneficio; el ejemplo sale al tocarlas. */
