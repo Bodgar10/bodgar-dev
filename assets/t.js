@@ -22,8 +22,8 @@
 
   var path = location.pathname.replace(/index\.html$/, "");
   if (path.charAt(path.length - 1) !== "/") path += "/";
-  // /, /es/, /plataformas/ y sus verticales (/plataformas/fisioterapia/).
-  if (!/^\/(es\/|plataformas\/([a-z-]+\/)?)?$/.test(path)) return;
+  // /, /talleres/, /plataformas/ y sus verticales (/plataformas/fisioterapia/).
+  if (!/^\/(talleres\/|plataformas\/([a-z-]+\/)?)?$/.test(path)) return;
 
   function guardado(store, k, v) {
     try {
@@ -98,6 +98,7 @@
     if (el.closest(".wa-float")) return "flotante";
     var s = el.closest("main > section");
     if (!s) return "otro";
+    if (s.dataset.s) return s.dataset.s;
     if (s.classList.contains("hero")) return "hero";
     if (s.classList.contains("final")) return "final";
     var eb = s.querySelector(".eyebrow");

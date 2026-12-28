@@ -1,11 +1,12 @@
 # bodgar.dev
 
-Landing page. Static HTML, no build step, no framework.
+Hub de Bodgar Espinosa. HTML estático, sin build ni framework.
 
 ```
-index.html        English (canonical)
-es/index.html     Spanish
-assets/styles.css shared stylesheet
+index.html           hub (español)
+talleres/            taller de IA: qué es, temario, fechas y registro
+assets/hub/          estilos y animación del hub; hub.css y hub.js los comparte /talleres/
+assets/styles.css    hoja de /plataformas/ y /privacidad/
 assets/           CV, favicon, photo, OG image
 ```
 
@@ -23,7 +24,12 @@ Output directory: `/` (repo root). Custom domain: `bodgar.dev`.
 
 ## Editing
 
-Copy changes must be made in **both** `index.html` and `es/index.html`.
+**Cambiar la fecha del taller:** busca `EDICION` en `talleres/index.html` y `talleres/talleres.js`,
+y `data-hasta` en `index.html`. Al pasar la fecha, las dos páginas la ocultan solas y muestran
+"Próximamente, nuevas fechas". El registro abre WhatsApp con el mensaje escrito; no guarda datos.
+
+La landing de mantenimiento de apps (`/` y `/es/`) se retiró el 28-dic-2026; está en el
+historial de git, en el commit anterior a ese cambio.
 
 ## /aom/x7k2/ — Torneo de los Dioses (Age of Mythology)
 

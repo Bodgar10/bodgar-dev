@@ -5,8 +5,6 @@ import sys, re, os, hashlib, urllib.request, json
 raiz = sys.argv[1]
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 PAGINAS = {  # html -> css propio donde van los @font-face
-  'index.html': 'assets/home/home.css',
-  'es/index.html': 'assets/home/home.css',
   'plataformas/index.html': 'assets/styles.css',
   'stats/index.html': 'assets/styles.css',
   'plataformas/fisioterapia/index.html': 'plataformas/fisioterapia/fisio.css',

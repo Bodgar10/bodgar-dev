@@ -1,0 +1,59 @@
+/* Portada: el lienzo de celdas va entre el fondo de cada sección y su texto. */
+#campo{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main section>*{position:relative;z-index:2}
+main section>.escena{z-index:0}
+.azul{background:var(--azul);color:#fff}.noche{background:var(--noche);color:#fff}.claro{background:#fff;color:var(--noche)}
+
+.portada{position:relative;min-height:100svh;padding:130px var(--margen) 56px;display:flex;flex-direction:column;justify-content:flex-end}
+.portada .escena{position:absolute;inset:0}
+.portada h1{font-size:clamp(1.7rem,8.4vw,2.7rem);line-height:.96;letter-spacing:-.04em}
+.portada h1 span{display:block;width:max-content;white-space:nowrap;font-stretch:112%;animation:abre 1.5s cubic-bezier(.2,.75,.15,1) both}
+.portada h1 span:nth-child(2){animation-delay:.12s}.portada h1 span:nth-child(3){animation-delay:.24s}
+@keyframes abre{from{font-stretch:62%;font-weight:300;letter-spacing:-.01em;opacity:.2}}
+.portada .bajo{display:grid;grid-template-columns:minmax(0,34em) auto;gap:28px 60px;justify-content:space-between;align-items:end;margin-top:36px}
+.portada .texto{font-size:clamp(1.1rem,1.5vw,1.45rem);line-height:1.42}
+.portada .acciones{margin:0}
+
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,110px);padding:clamp(90px,14vh,170px) var(--margen);min-height:125vh;align-items:center}
+.par .escena{align-self:stretch}
+.par .escena i{display:block;position:sticky;top:14vh;height:72vh}
+.par .texto{margin-top:26px;font-size:1.12em}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:0 28px;margin-top:36px;max-width:34em}
+.datos dt,.datos dd{padding:12px 0;border-top:1px solid var(--linea)}
+.datos dd{font-weight:700}
+
+.giros{margin-top:36px;max-width:38em}
+.giros a{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;justify-content:space-between;padding:18px 0;border-top:1px solid var(--linea);text-decoration:none;transition:padding .35s cubic-bezier(.2,.75,.15,1)}
+.giros li:last-child a{border-bottom:1px solid var(--linea)}
+.giros b{font-size:clamp(1.4rem,2.3vw,2.1rem);font-weight:700;letter-spacing:-.02em;font-stretch:88%;transition:font-stretch .35s cubic-bezier(.2,.75,.15,1)}
+.giros .activo b{font-stretch:118%;color:var(--azul)}
+.giros a:hover{text-decoration:underline}
+
+.obras{padding:clamp(90px,14vh,160px) var(--margen)}
+.obras .texto{margin-top:22px}
+.obra{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);align-items:end;margin-top:clamp(56px,10vh,120px);text-decoration:none}
+.obra figure{grid-column:1/9;position:relative;overflow:hidden;background:var(--noche)}
+.obra img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.obra div{grid-column:9/13}
+.obra:nth-of-type(even) figure{grid-column:5/13;order:2}.obra:nth-of-type(even) div{grid-column:1/5}
+.obra h3{font-size:clamp(1.8rem,3vw,3rem);font-stretch:88%;transition:font-stretch .35s cubic-bezier(.2,.75,.15,1)}
+.obra:hover h3{font-stretch:114%}
+.obra p{margin-top:12px}.obra .liga{display:inline-block;margin-top:14px;text-decoration:underline}
+canvas.mosaico{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.quien{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);padding:clamp(90px,14vh,160px) var(--margen);align-items:center;background:var(--sol);color:var(--noche)}
+.quien figure{position:relative;overflow:hidden;max-width:520px}
+.quien img{width:100%}
+.quien .texto p+p{margin-top:1em}.quien .texto{margin-top:26px}
+
+.cierre{min-height:100svh;padding:110px var(--margen) 80px;display:grid;grid-template-rows:minmax(34vh,1fr) auto;gap:30px}
+.cierre .bajo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 60px;align-items:end}
+.cierre .acciones{margin:0}
+.cierre .texto{margin-top:18px}
+@media(min-width:761px){.portada h1{font-size:clamp(3.4rem,7.7vw,8.2rem)}}
+@media(max-width:860px){
+ .portada .bajo,.cierre .bajo,.quien{grid-template-columns:minmax(0,1fr)}
+ .par{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px;padding-block:90px}
+ .par .escena{order:-1}.par .escena i{position:static;height:min(46vh,92vw)}
+ .obra figure,.obra div,.obra:nth-of-type(even) figure,.obra:nth-of-type(even) div{grid-column:1/-1;order:0}
+}

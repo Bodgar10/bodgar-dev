@@ -20,7 +20,7 @@
 
 # CSS y JS: no llevan hash, así que caché corta. 10 min frescos y hasta un día
 # sirviendo la copia vieja mientras se revalida por detrás.
-/assets/home/*
+/assets/hub/*
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 /assets/styles.css
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
@@ -29,6 +29,8 @@
 /assets/demos.js
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 /assets/t.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/talleres/talleres.*
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 /plataformas/fisioterapia/fisio.*
   Cache-Control: public, max-age=600, stale-while-revalidate=86400

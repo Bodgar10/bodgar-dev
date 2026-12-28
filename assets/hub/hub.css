@@ -1,0 +1,42 @@
+/* bodgar.dev — base del hub (/) y de /talleres/.
+   Una sola familia (Archivo variable: grosor y ancho) y cuatro colores. */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-latin-ext-8ec07340.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-latin-ad60be9c.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--azul:#1733d1;--noche:#0a1145;--sol:#ffc933;--blanco:#fff;--linea:color-mix(in srgb,currentColor 22%,transparent);--margen:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--noche);font:400 clamp(17px,1.15vw,19px)/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px var(--noche)}
+h1,h2{font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,4.4rem)}
+h3{font-size:clamp(1.35rem,2vw,1.9rem);font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.texto{max-width:34em;text-wrap:pretty}
+.salta{position:absolute;left:-9999px}.salta:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--noche);padding:12px}
+
+.barra{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);padding:16px var(--margen);color:var(--blanco);background:var(--azul);transition:background .3s,color .3s,transform .35s}
+.barra.claro{background:var(--blanco);color:var(--noche)}
+.barra.sol{background:var(--sol);color:var(--noche)}
+.barra.noche{background:var(--noche)}
+.barra a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 0}
+.barra a:not(.boton):hover{text-decoration:underline}
+.barra .marca{margin-right:auto;font-weight:800;font-stretch:112%;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.barra .boton{padding:10px 18px}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 26px;border:0;border-radius:3px;background:var(--sol);color:var(--noche);font:700 1rem/1.1 Archivo,sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+/* El botón se llena por celdas: el mismo gesto que el resto del sitio. */
+.boton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blanco);--c:0%;clip-path:polygon(0 0,0 0,0 25%,0 25%,0 50%,0 50%,0 75%,0 75%,0 100%,0 100%);transition:clip-path .38s steps(7)}
+.boton:hover::before{clip-path:polygon(0 0,100% 0,100% 25%,100% 25%,100% 50%,100% 50%,100% 75%,100% 75%,100% 100%,0 100%)}
+.boton.oscuro{background:var(--noche);color:#fff}.boton.oscuro::before{background:var(--azul)}
+.barra.claro .boton,.barra.sol .boton{background:var(--noche);color:#fff}.barra.claro .boton::before,.barra.sol .boton::before{background:var(--azul)}
+.liga{font-weight:600}
+.acciones{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:36px}
+
+.pie{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 28px;padding:28px var(--margen);font-size:16px;background:var(--noche);color:#fff}
+.pie span{margin-right:auto}.pie a{padding:4px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){.barra{padding-block:10px}.barra .solo-ancho{display:none}.barra .boton{padding:8px 14px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
