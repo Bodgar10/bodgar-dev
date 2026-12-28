@@ -1,14 +1,14 @@
 /* /talleres/ — misma base que el hub, con la paleta de Bodgar (28-dic-2026).
    bosque: portada y secciones destacadas · crema: lectura · terracota: palabras
    destacadas y botones · esmeralda: WhatsApp y confirmaciones · salvia: texto
-   secundario sobre oscuro. --tinta es el bosque más hondo, para que el texto de
-   los botones terracota se lea. */
-:root{--noche:#1d322c;--blanco:#f7f5ef;--sol:#c87551;--azul:#398666;--salvia:#b7c8bf;--tinta:#101d19}
+   secundario sobre oscuro. Los botones usan un terracota más oscuro (#ad5733)
+   para que la letra blanca se lea. */
+:root{--noche:#1d322c;--blanco:#f7f5ef;--sol:#c87551;--azul:#398666;--salvia:#b7c8bf}
 h1 em,h2 em{font-style:normal;color:var(--sol)}
 .noche .texto,.noche dt,.noche form p{color:var(--salvia)}
 .barra.noche{color:var(--blanco)}
-.boton,.barra .boton,.barra.claro .boton{background:var(--sol);color:var(--tinta)}
-.boton::before,.barra.claro .boton::before{background:#dc9474}
+.boton,.barra .boton,.barra.claro .boton{background:#ad5733;color:#fff}
+.boton::before,.barra.claro .boton::before{background:#8f4426}
 .boton.wa{background:#347b5e;color:#fff}.boton.wa::before{background:#2c6d52}
 .pie{border-top:1px solid rgb(183 200 191/.3)}
 section{padding:clamp(84px,13vh,150px) var(--margen)}
