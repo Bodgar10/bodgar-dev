@@ -89,7 +89,7 @@
     var x = d.x, y = d.y, a = d.a;
     if (d.via) { var v = d.via, u = (v[4] * 6 + t * .00022) % 1; if (v[5]) u = 1 - u; x = mezcla(v[0], v[2], u); y = mezcla(v[1], v[3], u); a *= Math.sin(u * 3.1416); }
     o.x = R.left + x * R.width; o.y = R.top + y * R.height; o.w = d.pw || d.w * R.width; o.h = d.ph || d.h * R.height; o.r = d.r; o.a = a; o.s = d.s;
-    if (d.f !== undefined && !quieto) { o.x += Math.sin(t * .0003 + d.f) * 16; o.y += Math.cos(t * .00024 + d.f * 2) * 14; o.r += Math.sin(t * .0002 + d.f) * .5; }
+    if (d.f !== undefined && !quieto) { o.x += Math.sin(t * .0002 + d.f) * 12; o.y += Math.cos(t * .00016 + d.f * 2) * 10; o.r += Math.sin(t * .00013 + d.f) * .35; }
   }
   function entre(o, a, b, k) { o.x = mezcla(a.x, b.x, k); o.y = mezcla(a.y, b.y, k); o.w = mezcla(a.w, b.w, k); o.h = mezcla(a.h, b.h, k); o.r = mezcla(a.r, b.r, k); o.a = mezcla(a.a, b.a, k); o.s = k < .5 ? a.s : b.s; }
   function deEscena(o, e, R, t, i) {
@@ -117,9 +117,10 @@
       if (lejos) P.a *= Math.max(1 - av / .22, (av - .74) / .16, 0); if (P.a > 1) P.a = 1;
       if (P.a < .02 || P.y < -40 || P.y > H + 40) continue;
       if (A.n === "desorden" && u < 1 && !quieto) {
-        var dx = P.x - lx, dy = P.y - ly, dd = Math.sqrt(dx * dx + dy * dy); if (dd < radio) { var q = suave((1 - dd / radio) * 1.8) * (1 - u); P.x = mezcla(P.x, Math.round(P.x / 26) * 26, q); P.y = mezcla(P.y, Math.round(P.y / 18) * 18, q); P.w = mezcla(P.w, 22, q); P.h = mezcla(P.h, 14, q); P.r *= 1 - q; if (P.a > .2) P.a = mezcla(P.a, 1, q); }
+        var dx = P.x - lx, dy = P.y - ly, dd = Math.sqrt(dx * dx + dy * dy); if (dd < radio) { var q = suave((1 - dd / radio) * 1.8) * (1 - u); P.x = mezcla(P.x, Math.round(P.x / 26) * 26, q); P.y = mezcla(P.y, Math.round(P.y / 18) * 18, q); P.w = mezcla(P.w, 22, q); P.h = mezcla(P.h, 14, q); P.r *= 1 - q; if (P.a > .2) P.a = mezcla(P.a, 1, q * .75); }
       }
-      for (var z = 0; z < textos.length; z++) { var e = textos[z], fx = Math.max(e.left - P.x, P.x - e.right, 0), fy = Math.max(e.top - P.y, P.y - e.bottom, 0), fd = Math.max(fx, fy); if (fd < 34) P.a *= .07 + .93 * suave((fd - 8) / 26); }
+      if (A.n === "desorden") P.a *= mezcla(.58, 1, u);
+      for (var z = 0; z < textos.length; z++) { var e = textos[z], fx = Math.max(e.left - P.x, P.x - e.right, 0), fy = Math.max(e.top - P.y, P.y - e.bottom, 0), fd = Math.max(fx, fy); if (fd < 90) P.a *= .04 + .96 * suave((fd - 12) / 78); }
       var claro = false; for (var b = 0; b < fondo.length; b++) if (P.y >= fondo[b][0] && P.y < fondo[b][1]) { claro = fondo[b][2]; break; }
       g.globalAlpha = P.a; g.fillStyle = P.s ? "#ffc933" : claro ? "#1733d1" : "#ffffff";
       if (Math.abs(P.r) > .01) { var co = Math.cos(P.r) * D, se = Math.sin(P.r) * D; g.setTransform(co, se, -se, co, P.x * D, P.y * D); g.fillRect(-P.w / 2, -P.h / 2, P.w, P.h); g.setTransform(D, 0, 0, D, 0, 0); }
