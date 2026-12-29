@@ -46,6 +46,22 @@
   .legend i.f { opacity: .35; }
   .err { color: var(--warn); }
   .vacio { color: var(--ink-mute); font-size: 14px; padding: 12px 0; }
+  .det { border: 1px solid var(--rule); border-radius: 12px; padding: 20px; background: var(--paper-2); }
+  .det .cab { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .det .cab h2 { margin: 0; }
+  .det select { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; }
+  .det h3 { font-size: 15px; margin: 26px 0 2px; }
+  .det .sub { margin: 0 0 10px; font-size: 13px; }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+  .lee { margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; }
+  .lee li { padding: 7px 0; border-top: 1px solid var(--rule); }
+  .fila { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; }
+  .fila .pista { height: 18px; background: var(--paper); border-radius: 3px; overflow: hidden; }
+  .fila .pista i { display: block; height: 100%; background: var(--accent); }
+  .fila .v { min-width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
+  .fila .v small { color: var(--ink-mute); }
+  .det .tw { background: var(--paper); }
+  @media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } .fila { grid-template-columns: 92px minmax(0, 1fr) auto; } .fila .v { min-width: 84px; } .det { padding: 16px; } }
   #login { max-width: 360px; margin-top: 30px; }
   #login input { width: 100%; box-sizing: border-box; margin: 8px 0; }
 </style>
@@ -53,7 +69,7 @@
 <body>
 <div class="st">
   <h1>Visitas</h1>
-  <p class="sub">bodgar.dev &middot; /, /es/, /plataformas/ y sus verticales. Una sesi&oacute;n &laquo;ley&oacute;&raquo; si pas&oacute; del 25&nbsp;% de la p&aacute;gina o estuvo 10&nbsp;s o m&aacute;s; lo dem&aacute;s suelen ser esc&aacute;neres de correo.</p>
+  <p class="sub">bodgar.dev &middot; hub, talleres, plataformas y sus verticales. No guarda nombres ni datos personales: cada visitante es un n&uacute;mero al azar. Una sesi&oacute;n &laquo;ley&oacute;&raquo; si pas&oacute; del 25&nbsp;% de la p&aacute;gina o estuvo 10&nbsp;s o m&aacute;s; lo dem&aacute;s suelen ser esc&aacute;neres de correo.</p>
 
   <form id="login" class="bar" hidden>
     <label for="clave" style="width:100%">Clave</label>
@@ -77,6 +93,12 @@
       <span id="estado" class="sub" style="margin:0"></span>
     </div>
 
+    <div class="det">
+      <div class="cab"><h2>Detalle de</h2><select id="pagina" aria-label="P&aacute;gina"></select></div>
+      <div id="detalle"></div>
+    </div>
+
+    <h2>Todas las p&aacute;ginas</h2>
     <div class="tiles" id="paginas"></div>
 
     <h2>Por d&iacute;a</h2>
@@ -207,6 +229,77 @@
     ], d.sesiones || []);
   }
 
+  // ── Detalle de una página ──
+  var NOMBRES = { "/": "Hub (portada)", "/talleres/": "Taller de IA", "/plataformas/": "Plataformas" };
+  var SECC = { portada: "Portada", llevas: "Lo que te llevas", practica: "Quién lo imparte", sistema: "Del chat al sistema", casos: "Casos reales", horario: "Programa", temas: "Qué podrás hacer", fechas: "Próximas fechas", registro: "Formulario", dudas: "Preguntas", talleres: "Talleres", plataformas: "Plataformas", productos: "Productos", quien: "Quién soy", contacto: "Contacto", hero: "Portada", final: "Cierre", header: "Menú", footer: "Pie", otro: "Panel", conoce: "Conoce mi negocio", analiza: "Analiza mi operación", organiza: "Organiza y ejecuta", entregables: "Lo que te llevas", programa: "Programa", formulario: "Formulario" };
+  function legible(t) { return SECC[t] || String(t).replace(/-/g, " "); }
+  var CLIC = { "registro:abre": "Abrió el registro desde", "registro:whatsapp": "Fue a WhatsApp desde", "demo:chat": "Demo, abrió el chat", "demo:si": "Demo, dijo que sí en", "demo:todavia-no": "Demo, dijo todavía no en", "demo:aprueba": "Demo, aprobó el plan en" };
+  function clicLegible(c) {
+    var p = c.split(":"), k = p[0] + ":" + p[1];
+    if (CLIC[k]) return CLIC[k] + ": " + legible(p[2] === "menu" ? "header" : p[2]);
+    if (p[0] === "ejemplo") return "Abrió el ejemplo: " + p.slice(1).join(":");
+    if (p[0] === "duda") return "Abrió la duda: " + p.slice(1).join(":");
+    return legible(p[0]) + ": " + p.slice(1).join(":");
+  }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function fila(n, v, total, extra) {
+    return '<div class="fila"><span>' + esc(n) + '</span><span class="pista"><i style="width:' + Math.min(100, pct(v, total)) + '%"></i></span><span class="v">' + v + " <small>" + pct(v, total) + "&nbsp;%" + (extra ? ", " + extra : "") + "</small></span></div>";
+  }
+  function detalle(d) {
+    var t = d.total, n = t.sesiones, esTaller = $("pagina").value === "/talleres/";
+    if (!n) { $("detalle").innerHTML = '<p class="vacio">Sin visitas en este periodo. Tus propias visitas no cuentan, salvo que marques &laquo;incluir mis visitas&raquo;.</p>'; return; }
+
+    var emb = [["Entraron", n], ["Leyeron", t.leyeron]];
+    if (esTaller) emb.push(["Usaron la demo", t.demo], ["Llegaron al formulario", t.registro]);
+    emb.push(["Fueron a WhatsApp", t.whatsapp]);
+
+    // Lo que dicen los números, en frases. Con pocas visitas se avisa.
+    var L = [], sec = d.secciones || [];
+    if (n < 30) L.push("Son <b>" + n + "</b> visitas: todav&iacute;a muy pocas para sacar conclusiones. &Uacute;salo para ver que todo se mida.");
+    var fuga = null;
+    for (var i = 1; i < sec.length; i++) { var dif = sec[i - 1].sesiones - sec[i].sesiones; if (dif > 0 && (!fuga || dif > fuga.d)) fuga = { d: dif, a: sec[i - 1], b: sec[i] }; }
+    if (fuga) L.push("Donde m&aacute;s gente se pierde: entre <b>" + esc(legible(fuga.a.seccion)) + "</b> y <b>" + esc(legible(fuga.b.seccion)) + "</b> se van " + fuga.d + " de " + fuga.a.sesiones + ".");
+    var queda = sec.slice().sort(function (a, b) { return b.seg - a.seg; })[0];
+    if (queda && queda.seg) L.push("Donde m&aacute;s se detienen: <b>" + esc(legible(queda.seccion)) + "</b>, " + seg(queda.seg) + " (mediana).");
+    L.push("La mitad se queda m&aacute;s de <b>" + seg(t.mediana) + "</b> en la p&aacute;gina.");
+    if (t.whatsapp) L.push("De cada 100 que entran, <b>" + pct(t.whatsapp, n) + "</b> van a WhatsApp. Eso no es una inscripci&oacute;n: se cuenta cuando pagan.");
+
+    var tnom = ["Menos de 10 s", "10 a 30 s", "30 s a 1 min", "1 a 3 min", "M&aacute;s de 3 min"], cols = function (k, l) {
+      return [[l, function (r) { return esc(r[k]); }], ["visitas", function (r) { return r.sesiones; }, "n"], ["leyeron", function (r) { return r.leyeron + " (" + pct(r.leyeron, r.sesiones) + " %)"; }, "n"]]
+        .concat(esTaller ? [["formulario", function (r) { return r.registro; }, "n"]] : [])
+        .concat([["WhatsApp", function (r) { return r.whatsapp; }, "n"], ["tiempo", function (r) { return seg(r.mediana); }, "n"]]);
+    };
+    $("detalle").innerHTML =
+      '<ul class="lee"><li>' + L.join("</li><li>") + "</li></ul>" +
+      '<div class="dos"><div><h3>Del clic al WhatsApp</h3><p class="sub">Cu&aacute;ntas visitas llegan a cada paso.</p>' + emb.map(function (e) { return fila(e[0], e[1], n); }).join("") +
+      '</div><div><h3>Cu&aacute;nto tiempo se quedan</h3><p class="sub">Solo cuenta con la p&aacute;gina a la vista.</p>' + d.tiempo.map(function (v, i) { return fila("", v, n).replace("<span></span>", "<span>" + tnom[i] + "</span>"); }).join("") +
+      '</div></div><h3>Hasta d&oacute;nde bajan y d&oacute;nde se detienen</h3><p class="sub">En el orden en que aparecen. El tiempo es la mediana en esa secci&oacute;n.</p>' +
+      (sec.length ? sec.map(function (x) { return fila(legible(x.seccion), x.sesiones, n, x.seg ? seg(x.seg) : ""); }).join("") : '<p class="vacio">Sin datos todav&iacute;a.</p>') +
+      '<h3>Qu&eacute; tanto recorren</h3><p class="sub">Parte de la p&aacute;gina que alcanzaron a ver.</p>' +
+      [25, 50, 75, 100].map(function (m, i) { return fila(m + " %", d.baja[i], n); }).join("") +
+      '<h3>De d&oacute;nde llegan</h3>' + tabla(cols("origen", "origen"), d.origenes || []) + "<h3>Celular o computadora</h3>" + tabla(cols("equipo", "equipo"), d.equipos || []) +
+      "<h3>Qu&eacute; tocan</h3>" + tabla([["acci&oacute;n", function (r) { return esc(clicLegible(r.clic)); }, "wrap"], ["visitas", function (r) { return r.sesiones; }, "n"], ["% del total", function (r) { return pct(r.sesiones, n) + " %"; }, "n"]], (d.clics || []).slice(0, 40));
+  }
+  var vuelta = 0;
+  function cargarDetalle() {
+    var clave = leer("bd_stats_clave"), yo = ++vuelta; if (!clave) return;
+    fetch(URL.replace("bodgardev_resumen", "bodgardev_pagina"), {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: KEY },
+      body: JSON.stringify({ p_clave: clave, p_pagina: $("pagina").value, p_dias: +$("dias").value, p_interno: $("internos").checked })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (yo !== vuelta || d == null) return;
+      if (d.code || d.message) throw new Error(d.message || d.code);
+      detalle(d);
+    }).catch(function (e) { if (yo === vuelta) $("detalle").innerHTML = '<p class="err">' + esc(e.message) + "</p>"; });
+  }
+  function opciones() { // conserva la página elegida al agregar verticales nuevas
+    var v = $("pagina").value || "/talleres/";
+    $("pagina").innerHTML = ORDEN.map(function (p) { return '<option value="' + esc(p) + '">' + esc((NOMBRES[p] ? NOMBRES[p] + "  " : "") + p) + "</option>"; }).join("");
+    $("pagina").value = v;
+  }
+  $("pagina").addEventListener("change", cargarDetalle);
+  opciones();
+
   function cargar() {
     var clave = leer("bd_stats_clave");
     if (!clave) { $("panel").hidden = true; $("login").hidden = false; return; }
@@ -219,7 +312,7 @@
       if (d == null) { escribir("bd_stats_clave", null); $("loginErr").hidden = false; return cargar(); }
       if (d.code || d.message) throw new Error(d.message || d.code);
       $("login").hidden = true; $("panel").hidden = false;
-      pintar(d);
+      pintar(d); opciones(); cargarDetalle();
       $("estado").textContent = "Actualizado " + fecha(new Date().toISOString());
     }).catch(function (e) {
       $("panel").hidden = false;

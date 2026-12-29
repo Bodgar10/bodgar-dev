@@ -16,6 +16,7 @@
       dice: "Puedo proponer prioridades y responsables, y actualizar el plan de trabajo cuando lo apruebes.", si: "Sí, prepara el plan",
       titulo: "Plan semanal, borrador", dias: true, lista: ["Lunes: revisar qué herramientas sí se usan.", "Martes: documentar las tareas repetidas.", "Miércoles: asignar responsables.", "Viernes: revisar indicadores."], nota: "El documento no cambia hasta que lo apruebes.", aprueba: "Aprobar y actualizar el documento", hecho: "Plan semanal actualizado. Es una simulación: no se tocó ningún archivo." }
   };
+  function anota(d) { if (window.bdTrack) window.bdTrack("clic", d); }
   var tabs = $$(".demo__tabs button"), activo = "analiza";
   function crea(tag, cl, t) { var e = document.createElement(tag); if (cl) e.className = cl; if (t) e.textContent = t; return e; }
   function habla(p, t) { // el texto entra completo (lector de pantalla) y aparece palabra por palabra
@@ -36,22 +37,22 @@
     var c = chats[k], p = $("#c-" + k), q = crea("div", "pregunta"), s = crea("button", "si", c.si); s.type = "button"; q.appendChild(s);
     function responde(t) { var foco = q.contains(document.activeElement); q.remove(); var y = crea("p", "yo", t); p.appendChild(y); if (foco) { y.tabIndex = -1; y.focus({ preventScroll: true }); } }
     s.addEventListener("click", function () {
-      responde(c.si); var l = lectura(p, "Preparando"); espera(c, 1000, function () {
+      anota("demo:si:" + k); responde(c.si); var l = lectura(p, "Preparando"); espera(c, 1000, function () {
         l.remove(); var r = crea("div", "sale"); r.appendChild(crea("b", "", c.titulo)); if (c.texto) r.appendChild(crea("p", "", c.texto));
         if (c.lista) { var u = crea(c.dias ? "ul" : "ol"); c.lista.forEach(function (x) { u.appendChild(crea("li", "", x)); }); r.appendChild(u); }
         var n = crea("strong", "", c.nota); r.appendChild(n); p.appendChild(r);
         if (!c.aprueba) return sigue(k, p);
         var b = crea("button", "aprueba", c.aprueba); b.type = "button"; r.appendChild(b);
-        b.addEventListener("click", function () { b.remove(); r.classList.add("ok"); r.firstChild.textContent = "Plan semanal"; n.textContent = c.hecho; n.tabIndex = -1; n.focus({ preventScroll: true }); sigue(k, p); });
+        b.addEventListener("click", function () { anota("demo:aprueba:" + k); b.remove(); r.classList.add("ok"); r.firstChild.textContent = "Plan semanal"; n.textContent = c.hecho; n.tabIndex = -1; n.focus({ preventScroll: true }); sigue(k, p); });
       });
     });
-    if (!solo) { var n = crea("button", "", "Todavía no"); n.type = "button"; q.appendChild(n); n.addEventListener("click", function () { responde("Todavía no"); espera(c, 400, function () { espera(c, habla(p, "De acuerdo. No preparo nada hasta que me lo pidas."), function () { pregunta(k, true); }); }); }); }
+    if (!solo) { var n = crea("button", "", "Todavía no"); n.type = "button"; q.appendChild(n); n.addEventListener("click", function () { anota("demo:todavia-no:" + k); responde("Todavía no"); espera(c, 400, function () { espera(c, habla(p, "De acuerdo. No preparo nada hasta que me lo pidas."), function () { pregunta(k, true); }); }); }); }
     p.appendChild(q);
   }
   function sigue(k, p) { // al terminar un chat, invita a uno que no se haya abierto
     var i = tabs.findIndex(function (t) { return t.id === "t-" + k; }), t = [tabs[(i + 1) % 3], tabs[(i + 2) % 3]].filter(function (t) { return !chats[t.id.slice(2)].vuelta; })[0]; if (!t) return;
     var b = crea("button", "otro", "Ahora prueba el chat «" + t.textContent.trim() + "»"); b.type = "button"; p.appendChild(b);
-    b.addEventListener("click", function () { b.remove(); abre(t.id.slice(2), true); });
+    b.addEventListener("click", function () { anota("demo:chat:" + t.id.slice(2)); b.remove(); abre(t.id.slice(2), true); });
   }
   function abre(k, foco) {
     activo = k; tabs.forEach(function (t) { var si = t.id === "t-" + k; t.setAttribute("aria-selected", si); t.tabIndex = si ? 0 : -1; if (si && foco) t.focus({ preventScroll: true }); $("#c-" + t.id.slice(2)).hidden = !si; });
@@ -59,7 +60,7 @@
     tabs.forEach(function (t) { t.classList.toggle("nuevo", !chats[t.id.slice(2)].vuelta); });
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { abre(t.id.slice(2)); });
+    t.addEventListener("click", function () { anota("demo:chat:" + t.id.slice(2)); abre(t.id.slice(2)); });
     t.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); abre(tabs[(i + d + 3) % 3].id.slice(2), true); });
   });
   $$(".demo__chats>div").forEach(function (p) { p.setAttribute("aria-live", "polite"); });
@@ -75,6 +76,11 @@
     for (var i = 0; i < 36; i++) barra.children[i].classList.toggle("si", i * 5 < m);
   }
   addEventListener("scroll", reloj, { passive: true }); reloj();
+
+  // Qué ejemplos y qué dudas abre la gente.
+  $$(".tarjeta,.dudas details").forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open && !d.dataset.vista) { d.dataset.vista = 1; anota((d.classList.contains("tarjeta") ? "ejemplo:" : "duda:") + $("h3,summary", d).textContent.trim().slice(0, 60)); } });
+  });
 
   // Las palomitas se dibujan al llegar.
   if (!quieto && "IntersectionObserver" in window) $$(".lista").forEach(function (l) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { l.classList.add("visto"); o.disconnect(); } }, { threshold: .3 }).observe(l); });

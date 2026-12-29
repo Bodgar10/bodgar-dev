@@ -6,6 +6,7 @@
  *   scroll   al pasar 25 / 50 / 75 / 100 %
  *   clic     en cualquier enlace; se nombra solo: "<sección>:<tipo>"
  *   tiempo   segundos visibles acumulados, al salir o cambiar de pestaña
+ *   atencion segundos por sección ("casos:12"), al salir o cambiar de pestaña
  *
  * ?r=<código>   el enlace del correo frío; se recuerda en este navegador
  * ?interno=1    marca este navegador como mío (no cuenta); ?interno=0 lo quita
@@ -161,10 +162,31 @@
 
   // Tiempo visible: se acumula solo con la pestaña al frente.
   var acumulado = 0, desde = document.visibilityState === "visible" ? Date.now() : 0, mandado = 0;
+  // Atención: cada segundo suma a la sección que está al centro. Si pasan 60 s
+  // sin tocar, mover ni bajar, deja de contar: la pestaña quedó abierta sola.
+  var atencion = {}, atMandada = {}, ultimaSenal = Date.now();
+  ["scroll", "pointerdown", "pointermove", "keydown", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, function () { ultimaSenal = Date.now(); }, { passive: true });
+  });
+  setInterval(function () {
+    if (document.visibilityState !== "visible" || Date.now() - ultimaSenal > 60000) return;
+    var medio = window.innerHeight / 2;
+    for (var i = 0; i < secciones.length; i++) {
+      var r = secciones[i].getBoundingClientRect();
+      if (r.top <= medio && r.bottom > medio) { var n = nombreSeccion(secciones[i]); atencion[n] = (atencion[n] || 0) + 1; return; }
+    }
+  }, 1000);
+  function mandarAtencion() {
+    for (var n in atencion) if (atencion[n] >= 2 && atencion[n] !== atMandada[n]) {
+      atMandada[n] = atencion[n]; enviar("atencion", n + ":" + Math.min(atencion[n], 99999));
+    }
+  }
+
   function cerrarTramo() {
     if (desde) { acumulado += Date.now() - desde; desde = 0; }
     var s = Math.round(acumulado / 1000);
     if (s >= 1 && s !== mandado) { mandado = s; enviar("tiempo", Math.min(s, 99999)); }
+    mandarAtencion();
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") cerrarTramo();
@@ -179,7 +201,7 @@
     var s = Math.round((acumulado + Date.now() - desde) / 1000);
     if (s >= marcas[0]) {
       while (marcas.length && s >= marcas[0]) marcas.shift();
-      mandado = s; enviar("tiempo", s);
+      mandado = s; enviar("tiempo", s); mandarAtencion();
     }
   }, 2000);
 })();
